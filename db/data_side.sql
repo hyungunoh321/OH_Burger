@@ -14,8 +14,8 @@
 --  * 사이트에 열량 범위만 있는 메뉴는 영양 정보를 NULL 로 둔다 (버거와 같은 규칙)
 --  * '1g 미만' 으로만 표시된 값은 정확한 수를 알 수 없어 NULL
 --  * image_url 은 각 브랜드 공식 사이트의 제품 사진 주소다. 파일을 내려받지 않고 주소만 저장한다
---  * 가격은 롯데리아 · KFC(딜리버리 메뉴 기준)만 공식 값이다. 맥도날드 · 버거킹은 나무위키에서 옮긴 매장 가격이라
---    최신 값과 다를 수 있고, 맘스터치 · 노브랜드버거 · 프랭크버거는 출처를 찾지 못해 NULL (146종 중 75종에 가격 있음)
+--  * 롯데리아 · KFC(딜리버리 메뉴 기준)의 가격은 공식 사이트 값이다. 나머지 브랜드는 나무위키 · 기사 · 매장 메뉴판에서 옮긴
+--    매장 가격이라 매장 · 시기에 따라 다를 수 있다 (브랜드별 출처는 아래 주석). 가격을 찾지 못한 노브랜드버거 해쉬브라운만 NULL
 --  * 치킨 · 너겟처럼 표에 100g 당 값이나 1조각 값만 있는 메뉴는 곱해서 계산했다. 계산식은 값 자리에 그대로 적어 두었다
 
 USE oh_burger;
@@ -62,7 +62,9 @@ AS new ON DUPLICATE KEY UPDATE
 --  * 빅 딥 체다치즈는 디핑 소스라 넣지 않았다
 -- 가격: 나무위키 '버거킹/메뉴'(2026-10-30 수정, 문서에 '2024년 8월 기준' 이라고 적힌 매장 가격) · '버거킹/기간 한정 메뉴'(2026-11-18 수정,
 --       딥 트러플 프라이 · 트러플 머쉬룸 파이로얄), 2026-11-21 조회. 최신 값과 다를 수 있다.
---       어니언링(사이즈가 안 적힘) · 크리스퍼 랩(매장 할인가) · 밀크 선데(바닐라 선데와 같은 메뉴인지 불확실)와 문서에 없는 메뉴는 NULL
+--       2026-11-30 보완: 리얼 어니언링(R) 2,700원 · 밀크 선데 2,000원(바닐라 선데아이스크림)은 같은 문서, 크리스퍼 랩 · 크리스퍼 텐더는
+--       올데이스낵 출시가(퍅미 신상 정리, 2026-09-29, 각 2,500원), 비프 킹 랩은 아침 메뉴 정리 블로그(2,900원),
+--       애플 파이 로얄은 리뷰 · 다이닝코드의 가격(1,800원)
 SET @b := (SELECT brand_id FROM brand WHERE name = '버거킹');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '프렌치프라이(R)', NULL, 'SIDE', 2300, NULL, 279, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2024/12/05/cf43ee0a-7aea-4b30-9fce-f06927455489.png'),
@@ -70,19 +72,19 @@ INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calor
   (@b, '쉐이킹프라이 매콤치즈', NULL, 'SIDE', 2500, 105, 287, 4.0, 3.1, 0.6, 687, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/abdcfc95-2cf7-42b5-a5e1-cd86053c3b7a.png'),
   (@b, '쉐이킹프라이 구운갈릭', NULL, 'SIDE', 2500, 105, 292, 4.0, 3.1, 0.5, 634, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/f047e2bf-1894-46d4-be18-f56d68cd2b0d.png'),
   (@b, '쉐이킹프라이 스윗어니언', NULL, 'SIDE', 2500, 105, 297, 4.0, 3.0, 1.3, 486, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/bfa43bf7-93eb-4b77-a197-276258eb970e.png'),
-  (@b, '리얼 어니언링(R)', NULL, 'SIDE', NULL, NULL, 238, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/bf5a4034-89b2-4bbf-82ee-92bd5a79f794.png'),
+  (@b, '리얼 어니언링(R)', NULL, 'SIDE', 2700, NULL, 238, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/bf5a4034-89b2-4bbf-82ee-92bd5a79f794.png'),
   (@b, '21치즈스틱', NULL, 'SIDE', 2500, NULL, 136, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/a6b54faa-22a8-47a1-a051-644b6eac7373.png'),
   (@b, '코코넛슈림프(3조각)+스위트칠리소스', NULL, 'SIDE', 3900, 82, 216, 5.0, 4.0, 11.0, 505, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/fb25786c-80ec-4bcd-a4b1-647d20ea015b.png'),
   (@b, '트러플 머쉬룸 파이 로얄', NULL, 'SIDE', 2700, 65, 183, 3.0, 3.0, 2.0, 235, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/09/14/c50c7088-e7ed-4de6-8229-4a11ce4c0e29.png'),
-  (@b, '비프 킹 랩', NULL, 'SIDE', NULL, 157, 357, 15.0, 7.0, 5.0, 741, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/08/06/cc8f2ffd-050a-4851-836c-23cc6c7ebfd1.png'),
-  (@b, '크리스퍼 랩', NULL, 'SIDE', NULL, 133, 359, 12.0, 3.0, 4.0, 651, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/07/21/ae8574a2-e5f0-474d-b72b-b1bfdc54cbc2.png'),
+  (@b, '비프 킹 랩', NULL, 'SIDE', 2900, 157, 357, 15.0, 7.0, 5.0, 741, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/08/06/cc8f2ffd-050a-4851-836c-23cc6c7ebfd1.png'),
+  (@b, '크리스퍼 랩', NULL, 'SIDE', 2500, 133, 359, 12.0, 3.0, 4.0, 651, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/07/21/ae8574a2-e5f0-474d-b72b-b1bfdc54cbc2.png'),
   (@b, '코울슬로', NULL, 'SIDE', 2100, 95, 155, 1.0, 0.9, 9.0, 210, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/c2fc4018-13b1-4437-b1c1-5e198d635c14.png'),
   (@b, '콘샐러드', NULL, 'SIDE', 2100, 95, 127, 2.0, 1.0, 4.0, 230, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2024/12/05/d8d58d6a-5ae5-4a6a-ba49-6df6e53434ec.png'),
-  (@b, '크리스퍼 텐더', NULL, 'CHICKEN', NULL, 80, 176, 11.0, 1.0, 1.0, 361, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/07/21/b1de962a-1d63-4183-ad55-40c5f2c7a231.png'),
+  (@b, '크리스퍼 텐더', NULL, 'CHICKEN', 2500, 80, 176, 11.0, 1.0, 1.0, 361, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/07/21/b1de962a-1d63-4183-ad55-40c5f2c7a231.png'),
   (@b, '바삭킹2조각', NULL, 'CHICKEN', 3100, 99, 272, 15.0, 5.0, 1.7, 497, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/b40301ca-19f6-4784-a952-367140861739.png'),
   (@b, '너겟킹 4조각', NULL, 'CHICKEN', 2300, 66, 147, 9.0, 2.0, 0.4, 422, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/bfa4ab37-4c08-4de3-aa9d-d6cad0d8595b.png'),
-  (@b, '애플 파이 로얄', NULL, 'DESSERT', NULL, 61, 188, 2.0, 2.5, 6.0, 120, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/07/23/fb946611-0411-4f46-9585-11a7be4c2c0a.png'),
-  (@b, '밀크 선데', NULL, 'DESSERT', NULL, 140, 165, 1.0, 3.0, 27.0, 116, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/04/28/e9aa83a2-9600-40b6-8671-8eed080a24cf.png'),
+  (@b, '애플 파이 로얄', NULL, 'DESSERT', 1800, 61, 188, 2.0, 2.5, 6.0, 120, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/07/23/fb946611-0411-4f46-9585-11a7be4c2c0a.png'),
+  (@b, '밀크 선데', NULL, 'DESSERT', 2000, 140, 165, 1.0, 3.0, 27.0, 116, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/04/28/e9aa83a2-9600-40b6-8671-8eed080a24cf.png'),
   (@b, '초코 선데', NULL, 'DESSERT', 2200, 165, 232, 2.0, 3.0, 38.0, 147, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/04/28/cb755dd7-c8c1-4453-960f-01506b641d09.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, kind = new.kind, price = new.price, weight_g = new.weight_g,
@@ -139,39 +141,45 @@ AS new ON DUPLICATE KEY UPDATE
 --  * 떡강정은 S 사이즈 · 가슴살 줄, 조각 수가 여러 개인 사이드는 가장 작은 단위(2조각 · 4조각 · 중) 줄을 넣었다
 --  * 코울슬로 · 콘샐러드는 표의 '(소포장)' 줄, 팝콘볼은 '오리지널팝콘볼' 줄
 --  * 스낵박스 · 스낵업 · 반반치킨 · 닭강정트리오는 다른 메뉴를 묶은 것이라 넣지 않았다
--- 가격: 공식 사이트에 없고 나무위키 '맘스터치/메뉴'(2026-11-14 수정)에도 사이드 · 치킨 가격이 없어 NULL
+-- 가격: 다이닝코드 맘스터치 매장 메뉴판(여러 매장 같은 값, 2026-11-30 조회)의 값에서 800원을 뺀 매장 가격.
+--       다이닝코드 값은 배달 앱 가격이라 매장 가격보다 800원 높다 (data_burger.sql 맘스터치 주석 참고).
+--       (케이준양념감자(중) 2,100 · 바삭크림치즈볼 2,100 · 콘샐러드 1,900원은 2026년 가격표 정리 글(23expo, 2026-06)과도 같다)
+--       뼈 치킨 7종은 영양 정보가 한 마리 기준이라 한 마리 가격: 후라이드 17,900 · 맘스양념 19,900원은 가격표 정리 글(23expo),
+--       간장마늘 19,900 · 핫치즈 20,500 · 셰프스 버번 21,500원은 카카오 선물하기의 한 마리 상품 가격.
+--       매직풍 · 핫치즈밤은 한 마리 가격을 찾지 못해, 같은 메뉴판에서 핫치즈(뼈)와의 차이(0원 · 3,000원)를 핫치즈 한 마리 가격에 더했다.
+--       고구마치즈팝콘볼은 다이닝코드에 없어 매장 구매 후기(2025-05, 매장 2,700원 · 배달 3,500원)의 매장 가격
 SET @b := (SELECT brand_id FROM brand WHERE name = '맘스터치');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '케이준양념감자(중)', '케이준스타일의 바삭한 양념감자 맘스터치의 베스트 사이드 메뉴!', 'SIDE', NULL, 85, 279, 4.0, 3.3, 1.0, 470, 'https://www.momstouch.co.kr/upload_file/product_info/1765239967-OXHVA.png'),
-  (@b, '치즈감자', '케이준 양념감자와 깊고 진한 딥치즈 소스', 'SIDE', NULL, 135, 419, 6.0, 6.2, 2.0, 838, 'https://www.momstouch.co.kr/upload_file/product_info/1616982123-EWMXK.png'),
-  (@b, '미트칠리감자', '톡 쏘는 칠리 소스로 먹을 때마다 중독적인 감자튀김', 'SIDE', NULL, 169, 440, 9.0, 4.4, 3.0, 1021, 'https://www.momstouch.co.kr/upload_file/product_info/1771826774-WBTDZ.png'),
-  (@b, '빠삭어니언링(4조각)', '빠삭하고 양파 풍미가 가득한 어니언링', 'SIDE', NULL, 56, 225, 3.0, 1.6, 1.0, 381, 'https://www.momstouch.co.kr/upload_file/product_info/1793235342-MTVVV.png'),
-  (@b, '치즈스틱(2조각)', '고단백 영양 만점의 모짜렐라 치즈스틱', 'SIDE', NULL, 40, 129, 6.0, 2.7, 1.0, 217, 'https://www.momstouch.co.kr/upload_file/product_info/1765239996-ESIPD.png'),
-  (@b, '바삭크림치즈볼(2조각)', '바삭하고 쫀득하게 즐기는 치즈볼', 'SIDE', NULL, 60, 209, 3.0, 4.1, 4.0, 238, 'https://www.momstouch.co.kr/upload_file/product_info/1616054523-YFWKG.png'),
-  (@b, '고구마치즈팝콘볼', '한입에 쏙쏙~~ 달콤한 고구마볼과 시원한 음료의 환상적인 만남!', 'SIDE', NULL, 120, 375, 8.0, 5.1, 11.0, 680, 'https://www.momstouch.co.kr/upload_file/product_info/1765240082-XXFZA.png'),
-  (@b, '갈릭김떡만', '바삭한 김말이 쫄깃한 떡 강정과 팝콘만두를 갈릭 소스에 버무려 맵지 않게 즐기는 갈릭김떡만', 'SIDE', NULL, 190, 499, 7.0, 2.5, 19.0, 459, 'https://www.momstouch.co.kr/upload_file/product_info/1675071100-BMWVN.png'),
-  (@b, '매콤김떡만', '바삭한 김말이 쫄깃한 떡 강정과 팝콘만두를 매콤한 소스에 맛있게 버무린 매콤김떡만', 'SIDE', NULL, 190, 469, 10.0, 3.2, 5.0, 848, 'https://www.momstouch.co.kr/upload_file/product_info/1675071135-MAHDL.png'),
-  (@b, '코울슬로', '입맛을 돋우는 양배추의 아삭한 식감과 상큼한 맛의 코울슬로', 'SIDE', NULL, 120, 147, 1.0, 0.8, 22.0, 291, 'https://www.momstouch.co.kr/upload_file/product_info/1763456292-PZWZQ.png'),
-  (@b, '콘샐러드', '달콤한 스위트콘에 신선한 야채까지', 'SIDE', NULL, 100, 140, 1.0, 1.2, 13.0, 370, 'https://www.momstouch.co.kr/upload_file/product_info/1765240033-TSZCW.png'),
-  (@b, '팝콘볼', '한입에 쏘옥~들어가는 팝콘 모양의 치킨볼!', 'CHICKEN', NULL, 95, 248, 14.0, 3.1, 2.0, 484, 'https://www.momstouch.co.kr/upload_file/product_info/1765240067-SYJGQ.png'),
-  (@b, '할라피뇨너겟(4조각)', '콕콕 박힌 할라피뇨로 매콤하게 즐기는 할라피뇨 너겟', 'CHICKEN', NULL, 65, 186, 8.0, 2.2, 0.0, 301, 'https://www.momstouch.co.kr/upload_file/product_info/1616054732-QTVZC.png'),
-  (@b, '치킨치즈스틱', '겉은 바삭한 치킨의 식감, 속은 부드럽게 녹아드는 치즈의 진한 풍미!', 'CHICKEN', NULL, 100, 278, 18.0, 3.9, 1.0, 448, 'https://www.momstouch.co.kr/upload_file/product_info/1771826675-KDBFK.png'),
-  (@b, '후라이드통다리(1조각)', '후라이드의 고소함과 바삭함을 통다리로 크게 즐기는 치킨', 'CHICKEN', NULL, 200, ROUND(302 * 200 / 100), ROUND(21 * 200 / 100, 1), ROUND(5.0 * 200 / 100, 1), ROUND(1 * 200 / 100, 1), ROUND(436 * 200 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054932-KRCAV.png'),
-  (@b, '후라이드치킨(뼈)', '싸이버거 스타일 케이준 양념레시피로 더 바삭하고 스파이시한 핫크리스피 치킨(뼈)', 'CHICKEN', NULL, 754, ROUND(319 * 754 / 100), ROUND(23 * 754 / 100, 1), ROUND(3.9 * 754 / 100, 1), ROUND(0 * 754 / 100, 1), ROUND(392 * 754 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616053678-XUQPV.png'),
-  (@b, '맘스양념치킨(뼈)', '매콤달콤 특제 양념소스로 만든 엄마표 맘스양념치킨(뼈)', 'CHICKEN', NULL, 1083, ROUND(269 * 1083 / 100), ROUND(19 * 1083 / 100, 1), ROUND(2.2 * 1083 / 100, 1), ROUND(10 * 1083 / 100, 1), ROUND(552 * 1083 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616118072-VGNNE.png'),
-  (@b, '간장마늘치킨(뼈)', '알싸한 마늘 향의 매콤함, 특제 간장소스의 단짠이 조화로운 치킨(뼈)', 'CHICKEN', NULL, 936, ROUND(304 * 936 / 100), ROUND(23 * 936 / 100, 1), ROUND(3.1 * 936 / 100, 1), ROUND(6 * 936 / 100, 1), ROUND(521 * 936 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616118035-RABFL.png'),
-  (@b, '핫치즈치킨(뼈)', '매운 핫소스와 부드러운 치즈소스의 중독성 강한 맛으로 즐길 수 있는 치킨(뼈)', 'CHICKEN', NULL, 1160, ROUND(279 * 1160 / 100), ROUND(20 * 1160 / 100, 1), ROUND(3.3 * 1160 / 100, 1), ROUND(8 * 1160 / 100, 1), ROUND(423 * 1160 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1751267345-XKNFQ.png'),
-  (@b, '핫치즈밤치킨(뼈)', '핫치즈치킨 위에 피자치즈 폭탄을 뿌려, 맛과 비주얼을 모두 극대화한 스페셜 신메뉴(뼈)', 'CHICKEN', NULL, 1260, ROUND(279 * 1260 / 100), ROUND(19 * 1260 / 100, 1), ROUND(3.4 * 1260 / 100, 1), ROUND(7 * 1260 / 100, 1), ROUND(429 * 1260 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1779409395-ZKJDF.png'),
-  (@b, '매직풍치킨(뼈)', '달콤한 파인애플 소스에 고소한 코코넛플레이크를 더해 풍성한 맛과 식감, 매콤한 삼발 디핑 소스에 찍어 즐기는 치킨(뼈). 영양 정보는 디핑 소스 포함', 'CHICKEN', NULL, 1040, ROUND(288 * 1040 / 100), ROUND(19 * 1040 / 100, 1), ROUND(4.8 * 1040 / 100, 1), ROUND(8 * 1040 / 100, 1), ROUND(574 * 1040 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1775471223-VCEUJ.png'),
-  (@b, '셰프스 버번치킨(뼈)', '진한 버번 소스의 맛과 풍미를 넘치게 즐길 수 있는 치킨(뼈)', 'CHICKEN', NULL, 970, ROUND(311 * 970 / 100), ROUND(19 * 970 / 100, 1), ROUND(3.3 * 970 / 100, 1), ROUND(5 * 970 / 100, 1), ROUND(423 * 970 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1751267237-RLQXU.png'),
-  (@b, '후덕죽XO사천치킨(순살)', '후덕죽 XO소스의 깊은 감칠맛과 산초의 알싸함을 더한 특제 크럼블로 화끈한 사천 풍미를 구현한 닭다리살 치킨', 'CHICKEN', NULL, 542, ROUND(310 * 542 / 100), ROUND(17 * 542 / 100, 1), ROUND(4.1 * 542 / 100, 1), ROUND(4 * 542 / 100, 1), ROUND(536 * 542 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1792628041-RAKRE.png'),
-  (@b, '갓빠삭치킨(순살)', '1시간이 지나도 무너지지 않는 극강의 바삭함을 지닌 치킨의 등장!', 'CHICKEN', NULL, 481, ROUND(285 * 481 / 100), ROUND(20 * 481 / 100, 1), ROUND(1.7 * 481 / 100, 1), ROUND(0 * 481 / 100, 1), ROUND(528 * 481 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1784687322-ZMHDY.png'),
-  (@b, '케이준떡강정', '쫀득한 가래떡, 매콤달콤한 케이준소스로 즐기는 순살떡강정. 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', NULL, 210, ROUND(277 * 210 / 100), ROUND(13 * 210 / 100, 1), ROUND(1.0 * 210 / 100, 1), ROUND(8 * 210 / 100, 1), ROUND(474 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054007-PZNFA.png'),
-  (@b, '간장마늘떡강정', '알싸한 마늘 향의 매콤함 특제 간장소스의 단짠이 조화로운 순살떡강정! 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', NULL, 210, ROUND(283 * 210 / 100), ROUND(12 * 210 / 100, 1), ROUND(0.7 * 210 / 100, 1), ROUND(9 * 210 / 100, 1), ROUND(504 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054065-FRPXA.png'),
-  (@b, '치파오떡강정', '라유에 볶아 은은한 파향 흑임자와 매콤달콤한 사천식 소스가 일품인 중화식 순살떡강정! 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', NULL, 210, ROUND(285 * 210 / 100), ROUND(13 * 210 / 100, 1), ROUND(1.0 * 210 / 100, 1), ROUND(6 * 210 / 100, 1), ROUND(523 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054122-GTPRB.png'),
-  (@b, '솔티카라멜볼(2조각)', '바삭한 찹살도넛에 카라멜크림 가득', 'DESSERT', NULL, 60, 263, 2.0, 3.1, 9.0, 213, 'https://www.momstouch.co.kr/upload_file/product_info/1793235186-AGHFJ.png'),
-  (@b, '헤이즐넛초코볼(2조각)', '진한 초코가 듬뿍 들어간 쫀득볼', 'DESSERT', NULL, 60, 264, 2.0, 3.5, 11.0, 140, 'https://www.momstouch.co.kr/upload_file/product_info/1793235262-QQWXH.png'),
-  (@b, '당근빵', '진짜 당근 비주얼 속에 달콤고소한 당근크림치즈가 가득 들어있는 당근빵', 'DESSERT', NULL, 60, 204, 2.0, 2.3, 7.0, 86, 'https://www.momstouch.co.kr/upload_file/product_info/1778803519-WIVSX.png')
+  (@b, '케이준양념감자(중)', '케이준스타일의 바삭한 양념감자 맘스터치의 베스트 사이드 메뉴!', 'SIDE', 2100, 85, 279, 4.0, 3.3, 1.0, 470, 'https://www.momstouch.co.kr/upload_file/product_info/1765239967-OXHVA.png'),
+  (@b, '치즈감자', '케이준 양념감자와 깊고 진한 딥치즈 소스', 'SIDE', 2900, 135, 419, 6.0, 6.2, 2.0, 838, 'https://www.momstouch.co.kr/upload_file/product_info/1616982123-EWMXK.png'),
+  (@b, '미트칠리감자', '톡 쏘는 칠리 소스로 먹을 때마다 중독적인 감자튀김', 'SIDE', 3300, 169, 440, 9.0, 4.4, 3.0, 1021, 'https://www.momstouch.co.kr/upload_file/product_info/1771826774-WBTDZ.png'),
+  (@b, '빠삭어니언링(4조각)', '빠삭하고 양파 풍미가 가득한 어니언링', 'SIDE', 2600, 56, 225, 3.0, 1.6, 1.0, 381, 'https://www.momstouch.co.kr/upload_file/product_info/1793235342-MTVVV.png'),
+  (@b, '치즈스틱(2조각)', '고단백 영양 만점의 모짜렐라 치즈스틱', 'SIDE', 2100, 40, 129, 6.0, 2.7, 1.0, 217, 'https://www.momstouch.co.kr/upload_file/product_info/1765239996-ESIPD.png'),
+  (@b, '바삭크림치즈볼(2조각)', '바삭하고 쫀득하게 즐기는 치즈볼', 'SIDE', 2100, 60, 209, 3.0, 4.1, 4.0, 238, 'https://www.momstouch.co.kr/upload_file/product_info/1616054523-YFWKG.png'),
+  (@b, '고구마치즈팝콘볼', '한입에 쏙쏙~~ 달콤한 고구마볼과 시원한 음료의 환상적인 만남!', 'SIDE', 2700, 120, 375, 8.0, 5.1, 11.0, 680, 'https://www.momstouch.co.kr/upload_file/product_info/1765240082-XXFZA.png'),
+  (@b, '갈릭김떡만', '바삭한 김말이 쫄깃한 떡 강정과 팝콘만두를 갈릭 소스에 버무려 맵지 않게 즐기는 갈릭김떡만', 'SIDE', 3600, 190, 499, 7.0, 2.5, 19.0, 459, 'https://www.momstouch.co.kr/upload_file/product_info/1675071100-BMWVN.png'),
+  (@b, '매콤김떡만', '바삭한 김말이 쫄깃한 떡 강정과 팝콘만두를 매콤한 소스에 맛있게 버무린 매콤김떡만', 'SIDE', 3600, 190, 469, 10.0, 3.2, 5.0, 848, 'https://www.momstouch.co.kr/upload_file/product_info/1675071135-MAHDL.png'),
+  (@b, '코울슬로', '입맛을 돋우는 양배추의 아삭한 식감과 상큼한 맛의 코울슬로', 'SIDE', 1900, 120, 147, 1.0, 0.8, 22.0, 291, 'https://www.momstouch.co.kr/upload_file/product_info/1763456292-PZWZQ.png'),
+  (@b, '콘샐러드', '달콤한 스위트콘에 신선한 야채까지', 'SIDE', 1900, 100, 140, 1.0, 1.2, 13.0, 370, 'https://www.momstouch.co.kr/upload_file/product_info/1765240033-TSZCW.png'),
+  (@b, '팝콘볼', '한입에 쏘옥~들어가는 팝콘 모양의 치킨볼!', 'CHICKEN', 2800, 95, 248, 14.0, 3.1, 2.0, 484, 'https://www.momstouch.co.kr/upload_file/product_info/1765240067-SYJGQ.png'),
+  (@b, '할라피뇨너겟(4조각)', '콕콕 박힌 할라피뇨로 매콤하게 즐기는 할라피뇨 너겟', 'CHICKEN', 2100, 65, 186, 8.0, 2.2, 0.0, 301, 'https://www.momstouch.co.kr/upload_file/product_info/1616054732-QTVZC.png'),
+  (@b, '치킨치즈스틱', '겉은 바삭한 치킨의 식감, 속은 부드럽게 녹아드는 치즈의 진한 풍미!', 'CHICKEN', 4300, 100, 278, 18.0, 3.9, 1.0, 448, 'https://www.momstouch.co.kr/upload_file/product_info/1771826675-KDBFK.png'),
+  (@b, '후라이드통다리(1조각)', '후라이드의 고소함과 바삭함을 통다리로 크게 즐기는 치킨', 'CHICKEN', 5200, 200, ROUND(302 * 200 / 100), ROUND(21 * 200 / 100, 1), ROUND(5.0 * 200 / 100, 1), ROUND(1 * 200 / 100, 1), ROUND(436 * 200 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054932-KRCAV.png'),
+  (@b, '후라이드치킨(뼈)', '싸이버거 스타일 케이준 양념레시피로 더 바삭하고 스파이시한 핫크리스피 치킨(뼈)', 'CHICKEN', 17900, 754, ROUND(319 * 754 / 100), ROUND(23 * 754 / 100, 1), ROUND(3.9 * 754 / 100, 1), ROUND(0 * 754 / 100, 1), ROUND(392 * 754 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616053678-XUQPV.png'),
+  (@b, '맘스양념치킨(뼈)', '매콤달콤 특제 양념소스로 만든 엄마표 맘스양념치킨(뼈)', 'CHICKEN', 19900, 1083, ROUND(269 * 1083 / 100), ROUND(19 * 1083 / 100, 1), ROUND(2.2 * 1083 / 100, 1), ROUND(10 * 1083 / 100, 1), ROUND(552 * 1083 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616118072-VGNNE.png'),
+  (@b, '간장마늘치킨(뼈)', '알싸한 마늘 향의 매콤함, 특제 간장소스의 단짠이 조화로운 치킨(뼈)', 'CHICKEN', 19900, 936, ROUND(304 * 936 / 100), ROUND(23 * 936 / 100, 1), ROUND(3.1 * 936 / 100, 1), ROUND(6 * 936 / 100, 1), ROUND(521 * 936 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616118035-RABFL.png'),
+  (@b, '핫치즈치킨(뼈)', '매운 핫소스와 부드러운 치즈소스의 중독성 강한 맛으로 즐길 수 있는 치킨(뼈)', 'CHICKEN', 20500, 1160, ROUND(279 * 1160 / 100), ROUND(20 * 1160 / 100, 1), ROUND(3.3 * 1160 / 100, 1), ROUND(8 * 1160 / 100, 1), ROUND(423 * 1160 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1751267345-XKNFQ.png'),
+  (@b, '핫치즈밤치킨(뼈)', '핫치즈치킨 위에 피자치즈 폭탄을 뿌려, 맛과 비주얼을 모두 극대화한 스페셜 신메뉴(뼈)', 'CHICKEN', 23500, 1260, ROUND(279 * 1260 / 100), ROUND(19 * 1260 / 100, 1), ROUND(3.4 * 1260 / 100, 1), ROUND(7 * 1260 / 100, 1), ROUND(429 * 1260 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1779409395-ZKJDF.png'),
+  (@b, '매직풍치킨(뼈)', '달콤한 파인애플 소스에 고소한 코코넛플레이크를 더해 풍성한 맛과 식감, 매콤한 삼발 디핑 소스에 찍어 즐기는 치킨(뼈). 영양 정보는 디핑 소스 포함', 'CHICKEN', 20500, 1040, ROUND(288 * 1040 / 100), ROUND(19 * 1040 / 100, 1), ROUND(4.8 * 1040 / 100, 1), ROUND(8 * 1040 / 100, 1), ROUND(574 * 1040 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1775471223-VCEUJ.png'),
+  (@b, '셰프스 버번치킨(뼈)', '진한 버번 소스의 맛과 풍미를 넘치게 즐길 수 있는 치킨(뼈)', 'CHICKEN', 21500, 970, ROUND(311 * 970 / 100), ROUND(19 * 970 / 100, 1), ROUND(3.3 * 970 / 100, 1), ROUND(5 * 970 / 100, 1), ROUND(423 * 970 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1751267237-RLQXU.png'),
+  (@b, '후덕죽XO사천치킨(순살)', '후덕죽 XO소스의 깊은 감칠맛과 산초의 알싸함을 더한 특제 크럼블로 화끈한 사천 풍미를 구현한 닭다리살 치킨', 'CHICKEN', 17600, 542, ROUND(310 * 542 / 100), ROUND(17 * 542 / 100, 1), ROUND(4.1 * 542 / 100, 1), ROUND(4 * 542 / 100, 1), ROUND(536 * 542 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1792628041-RAKRE.png'),
+  (@b, '갓빠삭치킨(순살)', '1시간이 지나도 무너지지 않는 극강의 바삭함을 지닌 치킨의 등장!', 'CHICKEN', 15800, 481, ROUND(285 * 481 / 100), ROUND(20 * 481 / 100, 1), ROUND(1.7 * 481 / 100, 1), ROUND(0 * 481 / 100, 1), ROUND(528 * 481 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1784687322-ZMHDY.png'),
+  (@b, '케이준떡강정', '쫀득한 가래떡, 매콤달콤한 케이준소스로 즐기는 순살떡강정. 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', 4600, 210, ROUND(277 * 210 / 100), ROUND(13 * 210 / 100, 1), ROUND(1.0 * 210 / 100, 1), ROUND(8 * 210 / 100, 1), ROUND(474 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054007-PZNFA.png'),
+  (@b, '간장마늘떡강정', '알싸한 마늘 향의 매콤함 특제 간장소스의 단짠이 조화로운 순살떡강정! 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', 4800, 210, ROUND(283 * 210 / 100), ROUND(12 * 210 / 100, 1), ROUND(0.7 * 210 / 100, 1), ROUND(9 * 210 / 100, 1), ROUND(504 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054065-FRPXA.png'),
+  (@b, '치파오떡강정', '라유에 볶아 은은한 파향 흑임자와 매콤달콤한 사천식 소스가 일품인 중화식 순살떡강정! 영양 정보는 S 사이즈 · 가슴살 기준', 'CHICKEN', 4800, 210, ROUND(285 * 210 / 100), ROUND(13 * 210 / 100, 1), ROUND(1.0 * 210 / 100, 1), ROUND(6 * 210 / 100, 1), ROUND(523 * 210 / 100), 'https://www.momstouch.co.kr/upload_file/product_info/1616054122-GTPRB.png'),
+  (@b, '솔티카라멜볼(2조각)', '바삭한 찹살도넛에 카라멜크림 가득', 'DESSERT', 2600, 60, 263, 2.0, 3.1, 9.0, 213, 'https://www.momstouch.co.kr/upload_file/product_info/1793235186-AGHFJ.png'),
+  (@b, '헤이즐넛초코볼(2조각)', '진한 초코가 듬뿍 들어간 쫀득볼', 'DESSERT', 2600, 60, 264, 2.0, 3.5, 11.0, 140, 'https://www.momstouch.co.kr/upload_file/product_info/1793235262-QQWXH.png'),
+  (@b, '당근빵', '진짜 당근 비주얼 속에 달콤고소한 당근크림치즈가 가득 들어있는 당근빵', 'DESSERT', 2600, 60, 204, 2.0, 2.3, 7.0, 86, 'https://www.momstouch.co.kr/upload_file/product_info/1778803519-WIVSX.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, kind = new.kind, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
@@ -209,28 +217,29 @@ AS new ON DUPLICATE KEY UPDATE
 -- 출처: https://www.shinsegaefood.com/nobrandburger/index.sf (사이드 & 디저트, 샐러드)
 --       영양성분 이미지 https://shinsegaefood.com/images/pop/nobrandburger_foodinfo.png?v=261120 (2026.11.20 판)
 --  * 감자튀김 · 허브순살치킨런은 M, 크리스피 너겟은 3조각, 크런치 윙은 2조각 줄을 넣었다 (사이트 사진은 다른 구성일 수 있음)
--- 가격: 공식 사이트에 없고 다른 출처에서도 확인하지 못해 NULL
+-- 가격: 다이닝코드 노브랜드버거 매장 메뉴판(수유역점 · 광명사거리점, 2026-11-30 조회)의 단품 가격.
+--       해쉬브라운은 메뉴판 · 기사 어디에도 단품 가격이 없어 NULL
 SET @b := (SELECT brand_id FROM brand WHERE name = '노브랜드버거');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '감자튀김 M', NULL, 'SIDE', NULL, 90, 224, 3.0, 2.0, 1.0, 574, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EA%B0%90%EC%9E%90%ED%8A%80%EA%B9%80M,L_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80(1).png'),
-  (@b, '슈가버터 프라이', NULL, 'SIDE', NULL, 145, 405, 5.0, 5.0, 20.0, 952, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%8A%88%EA%B0%80%EB%B2%84%ED%84%B0_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '쉐킷 프라이', NULL, 'SIDE', NULL, 95, 244, 3.0, 2.0, 2.0, 855, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EC%89%90%ED%82%B7_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '메이플 고구마', NULL, 'SIDE', NULL, 86, 287, 3.0, 3.0, 8.0, 359, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EB%A9%94%EC%9D%B4%ED%94%8C_%EA%B3%A0%EA%B5%AC%EB%A7%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '감자튀김 M', NULL, 'SIDE', 2000, 90, 224, 3.0, 2.0, 1.0, 574, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EA%B0%90%EC%9E%90%ED%8A%80%EA%B9%80M,L_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80(1).png'),
+  (@b, '슈가버터 프라이', NULL, 'SIDE', 3100, 145, 405, 5.0, 5.0, 20.0, 952, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%8A%88%EA%B0%80%EB%B2%84%ED%84%B0_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '쉐킷 프라이', NULL, 'SIDE', 2400, 95, 244, 3.0, 2.0, 2.0, 855, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EC%89%90%ED%82%B7_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '메이플 고구마', NULL, 'SIDE', 2400, 86, 287, 3.0, 3.0, 8.0, 359, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EB%A9%94%EC%9D%B4%ED%94%8C_%EA%B3%A0%EA%B5%AC%EB%A7%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '해쉬브라운', NULL, 'SIDE', NULL, 45, 158, 1.0, 1.0, 0.0, 230, 'https://www.shinsegaefood.com/uimages/2026/11/20/%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%95%B4%EC%89%AC%EB%B8%8C%EB%9D%BC%EC%9A%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '어니언 링', NULL, 'SIDE', NULL, 72, 218, 2.0, 2.0, 3.0, 325, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%96%B4%EB%8B%88%EC%96%B8%EB%A7%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '치즈스틱', NULL, 'SIDE', NULL, 45, 152, 4.0, 3.0, 1.0, 216, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EC%B9%98%EC%A6%88%EC%8A%A4%ED%8B%B1_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '인절미 치즈볼', NULL, 'SIDE', NULL, 102, 370, 10.0, 5.0, 8.0, 385, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%9D%B8%EC%A0%88%EB%AF%B8_%EC%B9%98%EC%A6%88%EB%B3%BC_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '크런치 새우볼', NULL, 'SIDE', NULL, 61, 147, 6.0, 1.0, 1.0, 282, 'https://www.shinsegaefood.com/uimages/2026/06/30/NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%9F%B0%EC%B9%98_%EC%83%88%EC%9A%B0%EB%B3%BC_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '레몬 크림 새우', NULL, 'SIDE', NULL, 86, 195, 4.0, 2.0, 8.0, 348, 'https://www.shinsegaefood.com/uimages/2026/04/01/%EB%A0%88%EB%AA%AC%ED%81%AC%EB%A6%BC%EC%83%88%EC%9A%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '치킨 시저 샐러드', NULL, 'SIDE', NULL, 204, 171, 11.0, 2.0, 7.0, 485, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%B9%98%ED%82%A8%EC%8B%9C%EC%A0%80%EC%83%90%EB%9F%AC%EB%93%9C_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '풀드포크 샐러드', NULL, 'SIDE', NULL, 171, 99, 10.0, 2.0, 7.0, 219, 'https://www.shinsegaefood.com/uimages/2026/08/13/%ED%92%80%EB%93%9C%ED%8F%AC%ED%81%AC_%EC%83%90%EB%9F%AC%EB%93%9C_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '그린 샐러드', NULL, 'SIDE', NULL, 145, 29, 1.0, 0.0, 5.0, 37, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EA%B7%B8%EB%A6%B0%EC%83%90%EB%9F%AC%EB%93%9C_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '그린 샐러드 미니', NULL, 'SIDE', NULL, 70, 14, 1.0, 0.0, 2.0, 18, 'https://www.shinsegaefood.com/uimages/2026/01/06/%EC%A0%9C%EB%AA%A9%EC%9D%84_%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94..png'),
-  (@b, '크리스피 너겟 3조각', NULL, 'CHICKEN', NULL, 48, 118, 7.0, 1.0, 0.0, 308, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC_%EB%84%88%EA%B2%9F_5%EC%A1%B0%EA%B0%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '크런치 윙 2조각', NULL, 'CHICKEN', NULL, 70, 187, 13.0, 2.0, 0.0, 432, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%9F%B0%EC%B9%98%EC%9C%99_2%EC%A1%B0%EA%B0%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '허브순살치킨런 M', NULL, 'CHICKEN', NULL, 245, 784, 34.0, 8.0, 0.0, 1035, 'https://www.shinsegaefood.com/uimages/2025/07/31/06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_%ED%97%88%EB%B8%8C%EC%88%9C%EC%82%B4_%EC%B9%98%ED%82%A8%EB%9F%B0M.png'),
-  (@b, '와플 치킨', NULL, 'CHICKEN', NULL, 133, 383, 22.0, 4.0, 2.0, 684, 'https://www.shinsegaefood.com/uimages/2026/04/30/image.png'),
-  (@b, '슈크림 츄러스', NULL, 'DESSERT', NULL, 57, 205, 2.0, 2.0, 7.0, 119, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EC%8A%88%ED%81%AC%EB%A6%BC_%EC%B8%84%EB%9F%AC%EC%8A%A4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png')
+  (@b, '어니언 링', NULL, 'SIDE', 2900, 72, 218, 2.0, 2.0, 3.0, 325, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%96%B4%EB%8B%88%EC%96%B8%EB%A7%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '치즈스틱', NULL, 'SIDE', 2600, 45, 152, 4.0, 3.0, 1.0, 216, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EC%B9%98%EC%A6%88%EC%8A%A4%ED%8B%B1_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '인절미 치즈볼', NULL, 'SIDE', 3100, 102, 370, 10.0, 5.0, 8.0, 385, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%9D%B8%EC%A0%88%EB%AF%B8_%EC%B9%98%EC%A6%88%EB%B3%BC_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '크런치 새우볼', NULL, 'SIDE', 2900, 61, 147, 6.0, 1.0, 1.0, 282, 'https://www.shinsegaefood.com/uimages/2026/06/30/NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%9F%B0%EC%B9%98_%EC%83%88%EC%9A%B0%EB%B3%BC_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '레몬 크림 새우', NULL, 'SIDE', 4800, 86, 195, 4.0, 2.0, 8.0, 348, 'https://www.shinsegaefood.com/uimages/2026/04/01/%EB%A0%88%EB%AA%AC%ED%81%AC%EB%A6%BC%EC%83%88%EC%9A%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '치킨 시저 샐러드', NULL, 'SIDE', 5200, 204, 171, 11.0, 2.0, 7.0, 485, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%B9%98%ED%82%A8%EC%8B%9C%EC%A0%80%EC%83%90%EB%9F%AC%EB%93%9C_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '풀드포크 샐러드', NULL, 'SIDE', 5200, 171, 99, 10.0, 2.0, 7.0, 219, 'https://www.shinsegaefood.com/uimages/2026/08/13/%ED%92%80%EB%93%9C%ED%8F%AC%ED%81%AC_%EC%83%90%EB%9F%AC%EB%93%9C_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '그린 샐러드', NULL, 'SIDE', 4000, 145, 29, 1.0, 0.0, 5.0, 37, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EA%B7%B8%EB%A6%B0%EC%83%90%EB%9F%AC%EB%93%9C_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '그린 샐러드 미니', NULL, 'SIDE', 2500, 70, 14, 1.0, 0.0, 2.0, 18, 'https://www.shinsegaefood.com/uimages/2026/01/06/%EC%A0%9C%EB%AA%A9%EC%9D%84_%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94..png'),
+  (@b, '크리스피 너겟 3조각', NULL, 'CHICKEN', 2000, 48, 118, 7.0, 1.0, 0.0, 308, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC_%EB%84%88%EA%B2%9F_5%EC%A1%B0%EA%B0%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '크런치 윙 2조각', NULL, 'CHICKEN', 3400, 70, 187, 13.0, 2.0, 0.0, 432, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%81%AC%EB%9F%B0%EC%B9%98%EC%9C%99_2%EC%A1%B0%EA%B0%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '허브순살치킨런 M', NULL, 'CHICKEN', 10000, 245, 784, 34.0, 8.0, 0.0, 1035, 'https://www.shinsegaefood.com/uimages/2025/07/31/06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_%ED%97%88%EB%B8%8C%EC%88%9C%EC%82%B4_%EC%B9%98%ED%82%A8%EB%9F%B0M.png'),
+  (@b, '와플 치킨', NULL, 'CHICKEN', 6800, 133, 383, 22.0, 4.0, 2.0, 684, 'https://www.shinsegaefood.com/uimages/2026/04/30/image.png'),
+  (@b, '슈크림 츄러스', NULL, 'DESSERT', 2300, 57, 205, 2.0, 2.0, 7.0, 119, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EC%8A%88%ED%81%AC%EB%A6%BC_%EC%B8%84%EB%9F%AC%EC%8A%A4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, kind = new.kind, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
@@ -240,25 +249,25 @@ AS new ON DUPLICATE KEY UPDATE
 -- 출처: https://frankburger.co.kr/html/menu_1.html , https://frankburger.co.kr/html/ingredient.html (영양성분표 이미지)
 --  * 표의 소수 둘째 자리 값을 열량 · 나트륨은 정수, 나머지는 소수 첫째 자리로 반올림했다 (버거와 같은 방식)
 --  * 순살치킨 3종은 메뉴 이름에 200g 이 붙어 있지만 영양성분표의 중량(140 · 169 · 166g)을 넣었다
--- 가격: 공식 사이트에 없고 다른 출처에서도 확인하지 못해 NULL
+-- 가격: 나무위키 '프랭크버거' 문서의 매장 메뉴판 사진(2026년 7월 신메뉴 포함)의 사이드 · 순살치킨 가격, 2026-11-30 조회
 SET @b := (SELECT brand_id FROM brand WHERE name = '프랭크버거');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '프렌치 프라이', '크리스피 슈스트링 감자의 바삭함이 일품인 감자튀김', 'SIDE', NULL, 95, 285, 4.4, 2.0, 0.4, 295, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img1.jpg'),
-  (@b, '치즈 프렌치 프라이', '바삭한 감자튀김에 꾸덕한 체다치즈가 더해져 깊은 풍미를 느낄 수 있는 치즈 감자튀김', 'SIDE', NULL, 145, 389, 11.4, 6.8, 1.2, 672, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img2.jpg'),
-  (@b, '해쉬 포테이토', '바삭한 크런치함 속에 고소하고 담백한 포테이토 맛이 일품인 메뉴', 'SIDE', NULL, 51, 157, 1.6, 0.7, 0.1, 153, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img26_noicon.jpg'),
-  (@b, '바삭 어니언링', '통양파를 크런치하게 튀겨 바삭함과 달콤함을 극대화한 어니언링', 'SIDE', NULL, 116, 399, 5.1, 4.3, 4.0, 393, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img35.jpg'),
-  (@b, '오징어링 (3개)', '겉은 바삭하게 튀겨 쫄깃한 식감을 그대로 느낄 수 있는 오징어링', 'SIDE', NULL, 48, 183, 4.8, 1.8, 0.2, 256, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img13.png'),
-  (@b, '치즈스틱 (3개)', '100% 모짜렐라 치즈로 속이 꽉 찬 바삭한 치즈스틱', 'SIDE', NULL, 75, 247, 8.5, 6.3, 1.2, 336, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img4.jpg'),
-  (@b, '더 치즈볼 (3개)', '치즈의 고소함과 깊은 풍미가 가득한 치즈볼', 'SIDE', NULL, 90, 286, 9.4, 3.8, 8.9, 310, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img7.jpg'),
-  (@b, '콘샐러드', '스위트콘의 톡톡튀는 식감과 달콤하고 고소한 맛의 조화 버거와 함께 먹으면 너무 잘 어울리는 콘샐러드', 'SIDE', NULL, 100, 140, 1.0, 1.2, 13.0, 370, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img16.jpg'),
-  (@b, '코울슬로 샐러드', '양배추의 아삭아삭 신선함과 상큼한 맛이 일품인 코울슬로', 'SIDE', NULL, 100, 185, 1.0, 1.6, 18.0, 330, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img17.jpg'),
-  (@b, '순살치킨 후라이드 (200g)', '껍질의 바삭함과 육즙 가득한 부드러운 속살을 동시에 느낄 수 있는 맛', 'CHICKEN', NULL, 140, 455, 19.6, 5.2, 1.9, 838, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img28.jpg'),
-  (@b, '순살치킨 양념 (200g)', '특제 고추양념소스로 버무린 매콤달콤함의 정석을 느낄 수 있는 맛', 'CHICKEN', NULL, 166, 495, 28.8, 5.3, 12.0, 871, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img31.jpg'),
-  (@b, '순살치킨 청양마요 (200g)', '매콤하고 크리미한 청양마요소스에 할라피뇨가 더해진 매력적인 맛', 'CHICKEN', NULL, 169, 525, 22.0, 5.9, 9.3, 942, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img30.jpg'),
-  (@b, '자이언트 통닭다리', '거대한 닭다리 한쪽을 통째로 바삭하게 튀겨 육즙은 살리고 짭쪼름한 맛을 더한 통닭다리살', 'CHICKEN', NULL, 167, 368, 34.7, 4.6, 1.5, 935, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img13.jpg'),
-  (@b, '치킨텐더 (2개)', '스파이시 시즈닝을 입힌 부드러운 닭안심살을 매콤 바삭하게 튀겨낸 치킨 텐더', 'CHICKEN', NULL, 60, 179, 9.4, 1.5, 1.1, 257, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img6.jpg'),
-  (@b, '통가슴살 후라이드', '순살 닭가슴살을 납작하게 튀겨 겉은 바삭, 속은 촉촉하게 튀겨낸 치킨 파이 스타일', 'CHICKEN', NULL, 103, 284, 15.5, 2.8, 0.5, 780, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img8.jpg'),
-  (@b, '버팔로윙봉 (4개)', '뉴욕 버팔로 스타일로 겉은 바삭, 속은 촉촉하게 튀겨 짭짤한 맛이 일품인 버팔로 치킨', 'CHICKEN', NULL, 132, 310, 32.8, 3.9, 4.0, 925, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img11.jpg')
+  (@b, '프렌치 프라이', '크리스피 슈스트링 감자의 바삭함이 일품인 감자튀김', 'SIDE', 2200, 95, 285, 4.4, 2.0, 0.4, 295, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img1.jpg'),
+  (@b, '치즈 프렌치 프라이', '바삭한 감자튀김에 꾸덕한 체다치즈가 더해져 깊은 풍미를 느낄 수 있는 치즈 감자튀김', 'SIDE', 3700, 145, 389, 11.4, 6.8, 1.2, 672, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img2.jpg'),
+  (@b, '해쉬 포테이토', '바삭한 크런치함 속에 고소하고 담백한 포테이토 맛이 일품인 메뉴', 'SIDE', 2200, 51, 157, 1.6, 0.7, 0.1, 153, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img26_noicon.jpg'),
+  (@b, '바삭 어니언링', '통양파를 크런치하게 튀겨 바삭함과 달콤함을 극대화한 어니언링', 'SIDE', 3900, 116, 399, 5.1, 4.3, 4.0, 393, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img35.jpg'),
+  (@b, '오징어링 (3개)', '겉은 바삭하게 튀겨 쫄깃한 식감을 그대로 느낄 수 있는 오징어링', 'SIDE', 2500, 48, 183, 4.8, 1.8, 0.2, 256, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img13.png'),
+  (@b, '치즈스틱 (3개)', '100% 모짜렐라 치즈로 속이 꽉 찬 바삭한 치즈스틱', 'SIDE', 2800, 75, 247, 8.5, 6.3, 1.2, 336, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img4.jpg'),
+  (@b, '더 치즈볼 (3개)', '치즈의 고소함과 깊은 풍미가 가득한 치즈볼', 'SIDE', 2800, 90, 286, 9.4, 3.8, 8.9, 310, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img7.jpg'),
+  (@b, '콘샐러드', '스위트콘의 톡톡튀는 식감과 달콤하고 고소한 맛의 조화 버거와 함께 먹으면 너무 잘 어울리는 콘샐러드', 'SIDE', 2500, 100, 140, 1.0, 1.2, 13.0, 370, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img16.jpg'),
+  (@b, '코울슬로 샐러드', '양배추의 아삭아삭 신선함과 상큼한 맛이 일품인 코울슬로', 'SIDE', 2500, 100, 185, 1.0, 1.6, 18.0, 330, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img17.jpg'),
+  (@b, '순살치킨 후라이드 (200g)', '껍질의 바삭함과 육즙 가득한 부드러운 속살을 동시에 느낄 수 있는 맛', 'CHICKEN', 4900, 140, 455, 19.6, 5.2, 1.9, 838, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img28.jpg'),
+  (@b, '순살치킨 양념 (200g)', '특제 고추양념소스로 버무린 매콤달콤함의 정석을 느낄 수 있는 맛', 'CHICKEN', 5400, 166, 495, 28.8, 5.3, 12.0, 871, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img31.jpg'),
+  (@b, '순살치킨 청양마요 (200g)', '매콤하고 크리미한 청양마요소스에 할라피뇨가 더해진 매력적인 맛', 'CHICKEN', 5400, 169, 525, 22.0, 5.9, 9.3, 942, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img30.jpg'),
+  (@b, '자이언트 통닭다리', '거대한 닭다리 한쪽을 통째로 바삭하게 튀겨 육즙은 살리고 짭쪼름한 맛을 더한 통닭다리살', 'CHICKEN', 6600, 167, 368, 34.7, 4.6, 1.5, 935, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img13.jpg'),
+  (@b, '치킨텐더 (2개)', '스파이시 시즈닝을 입힌 부드러운 닭안심살을 매콤 바삭하게 튀겨낸 치킨 텐더', 'CHICKEN', 2900, 60, 179, 9.4, 1.5, 1.1, 257, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img6.jpg'),
+  (@b, '통가슴살 후라이드', '순살 닭가슴살을 납작하게 튀겨 겉은 바삭, 속은 촉촉하게 튀겨낸 치킨 파이 스타일', 'CHICKEN', 3900, 103, 284, 15.5, 2.8, 0.5, 780, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img8.jpg'),
+  (@b, '버팔로윙봉 (4개)', '뉴욕 버팔로 스타일로 겉은 바삭, 속은 촉촉하게 튀겨 짭짤한 맛이 일품인 버팔로 치킨', 'CHICKEN', 5600, 132, 310, 32.8, 3.9, 4.0, 925, 'https://frankburger.co.kr/img/page/2022_menu/01/menu2_img11.jpg')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, kind = new.kind, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
