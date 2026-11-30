@@ -24,7 +24,7 @@ USE oh_burger;
 -- 출처: https://www.mcdonalds.co.kr/kor/menu/information/nutrition (스낵 & 사이드, 디저트 영양 표)
 --       사진은 https://www.mcdonalds.co.kr/kor/menu/sides (사이드 메뉴 18건, 디저트 메뉴 10건)
 --  * 메뉴 목록의 열량이 영양 표와 조금 다른 메뉴(상하이 치킨 스낵랩 303 / 300, 치킨텐더 197 / 190)는 영양 표 값을 넣었다
---  * 홍천 우리쌀 칩은 영양 표가 비어 있어 메뉴 목록의 열량(117kcal)만 넣었다
+--  * 홍천 우리쌀 칩은 영양 표가 비어 있어 메뉴 목록의 열량(117kcal)과 2026-11-30 조사한 값(중량 · 단백질 · 포화지방 · 당류 · 나트륨)을 넣었다
 -- 가격: 나무위키 '맥도날드/메뉴' 의 사이드 · 디저트 가격(2026-03-05 기준, 매장 가격), 2026-11-21 조회.
 --       맥너겟 4조각 · 치킨 모짜렐라 스낵랩은 문서에 '해피 스낵' 가격만 있어 그 값을 넣었다.
 --       홍천 우리쌀 칩은 2026-11-30 직접 조사한 가격(2,500원)
@@ -36,7 +36,7 @@ INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calor
   (@b, '코울슬로', NULL, 'SIDE', 1900, 100, 179, 1.0, 1.0, 18.0, 307, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1680761626050.png'),
   (@b, '상하이 치킨 스낵랩', NULL, 'SIDE', 3500, 112, 300, 11.0, 3.9, 3.0, 823, 'https://www.mcdonalds.co.kr/uploadFolder/product/prov_201902080435011620.png'),
   (@b, '치킨 모짜렐라 스낵랩', NULL, 'SIDE', 3000, 131, 347, 14.0, 4.9, 7.0, 923, 'https://www.mcdonalds.co.kr/upload/2026/09/Corp_PC_VIEW_772x530_%EC%B9%98%ED%82%A8%EB%AA%A8%EC%A7%9C%EB%A0%90%EB%9D%BC%EC%8A%A4%EB%82%B5%EB%9E%A9.png'),
-  (@b, '홍천 우리쌀 칩', NULL, 'SIDE', 2500, NULL, 117, NULL, NULL, NULL, NULL, 'https://www.mcdonalds.co.kr/upload/2026/07/Corp_PC_VIEW_772x530_%ED%99%8D%EC%B2%9C%EC%9A%B0%EB%A6%AC%EC%8C%80%EC%B9%A9_New%EB%A1%9C%EA%B3%A0_%EC%88%98%EC%A0%95.png'),
+  (@b, '홍천 우리쌀 칩', NULL, 'SIDE', 2500, 25, 117, 1.0, 1.0, 2.0, 140, 'https://www.mcdonalds.co.kr/upload/2026/07/Corp_PC_VIEW_772x530_%ED%99%8D%EC%B2%9C%EC%9A%B0%EB%A6%AC%EC%8C%80%EC%B9%A9_New%EB%A1%9C%EA%B3%A0_%EC%88%98%EC%A0%95.png'),
   (@b, '맥너겟 4조각', NULL, 'CHICKEN', 2000, 64, 163, 10.0, 1.1, 0.0, 369, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1612402131024.png'),
   (@b, '맥스파이시 치킨텐더 2조각', NULL, 'CHICKEN', 2700, 79, 190, 14.0, 1.2, 0.0, 763, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1612402252126.png'),
   (@b, '맥윙 2조각', NULL, 'CHICKEN', 3700, 84, 228, 14.0, 3.0, 0.0, 602, 'https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view_772x530_%EB%A7%A5%EC%9C%99-2pc.png'),
@@ -108,7 +108,7 @@ INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calor
   (@b, '통오징어링', '통오징어로 리얼한 식감과 풍미가 가득한 디저트 (잠발라야 소스 1개 기본 제공)', 'SIDE', 2900, 97, 166, 8.0, 0.5, 8.0, 420, 'https://img.lotteeatz.com/upload/product/2023/02/10/20230210180512639_0.png/dims/resize/x214/optimize'),
   (@b, '디지게 매운 돈까스(디진다맛)', '신대방 온정돈까스 매운맛 10단계인 시그니처 메뉴 디진다돈까스를 핑거 디저트화한 제품으로 극강의 매운맛으로 한 입만 먹어도 강력하고 화끈한 매운맛', 'SIDE', 3500, 112, 280, 15.0, 2.1, 13.0, 520, 'https://img.lotteeatz.com/upload/product/2026/03/11/20260311110817134_1.png/dims/resize/x214/optimize'),
   (@b, '디지게 매운 돈까스(양념맛)', '신대방 온정돈까스 매운맛 2단계인 양념 돈까스를 핑거 디저트화한 제품으로 매콤달콤한 양념 소스로 누구나 맛있게 맵게 즐길 수 있는 매운맛', 'SIDE', 3500, 112, 290, 15.0, 2.0, 15.0, 670, 'https://img.lotteeatz.com/upload/product/2026/03/11/20260311111029815_9.png/dims/resize/x214/optimize'),
-  (@b, '코울슬로', '아삭한 양상추와 상큼한 드레싱이 조화로운 간편 샐러드', 'SIDE', 2000, 100, 112, NULL, 1.0, 12.0, 130, 'https://img.lotteeatz.com/upload/product/2025/02/19/20250219202403231_5.png/dims/resize/x214/optimize'),
+  (@b, '코울슬로', '아삭한 양상추와 상큼한 드레싱이 조화로운 간편 샐러드', 'SIDE', 2000, 100, 112, 1.0, 1.0, 12.0, 130, 'https://img.lotteeatz.com/upload/product/2025/02/19/20250219202403231_5.png/dims/resize/x214/optimize'),
   (@b, '치킨너겟', '닭안심살과 닭가슴살로 만든 담백하고 촉촉한 치킨너겟 (8조각)', 'CHICKEN', 3300, 114, 270, 19.0, 3.3, NULL, 490, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195357957_4.png/dims/resize/x214/optimize'),
   (@b, '양념너겟', '담백하고 촉촉한 치킨너겟에 시즈닝을 뿌려 흔들어 먹는 디저트', 'CHICKEN', 3500, 114, 270, 19.0, 3.3, NULL, 490, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195418270_3.png/dims/resize/x214/optimize'),
   (@b, '화이어윙', '담백한 맛과 매콤한 맛이 잘 조화된 특별한 타입의 치킨', 'CHICKEN', 3400, 85, 178, 9.0, 2.5, 0.0, 270, 'https://img.lotteeatz.com/upload/product/2023/06/21/20230621175453874_9.png/dims/resize/x214/optimize'),
