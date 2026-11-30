@@ -100,6 +100,7 @@ AS new ON DUPLICATE KEY UPDATE
 
 -- 롯데리아 (29종)
 -- 출처: https://www.lotteeatz.com/brand/ria
+-- 한우불고기버거의 영양 정보는 롯데잇츠 상품 페이지에 없어 칼로리 사이트 값으로 채움 (FatSecret · 인아웃 · 지니어트, 2026-11-30 조회)
 SET @b := (SELECT brand_id FROM brand WHERE name = '롯데리아');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '리아 불고기 레드', '익숙한 불고기의 감칠맛에 청양고추 엑기스를 더해 맛있게 매운맛의 리아 불고기, 바삭한 감자채전 토핑으로 든든하게', 'BEEF', 6200, 238, 550, 22.0, 12.0, 20.0, 1110, 'https://img.lotteeatz.com/upload/product/2026/08/27/20260827141828795_6.png/dims/resize/x400/optimize'),
@@ -115,7 +116,7 @@ INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, ca
   (@b, '리아 새우 베이컨', '베이컨+토마토로 더욱 풍성해진 맛과 볼륨감의 새우버거 업그레이드 한정판', 'SEAFOOD', 6200, 211, 519, 18.0, 5.0, 6.0, 960, 'https://img.lotteeatz.com/upload/product/2026/10/29/2026102915474399_0.png/dims/resize/x400/optimize'),
   (@b, '리아 불고기 베이컨', '베이컨+토마토로 더욱 풍성해진 맛과 볼륨감의 불고기버거 업그레이드 한정판', 'BEEF', 6200, 224, 508, 23.0, 13.0, 11.0, 940, 'https://img.lotteeatz.com/upload/product/2026/10/29/20261029152318554_6.png/dims/resize/x400/optimize'),
   (@b, '더블 한우불고기버거', '국내산 한우를 사용한 패티 2장 구성으로 육즙 가득! 묵직한 육풍미를 특징으로 한 프리미엄 버거', 'BEEF', 13200, 352, 802, 39.0, 20.0, 18.0, 1150, 'https://img.lotteeatz.com/upload/product/2026/10/27/20261027144453296_4.png/dims/resize/x400/optimize'),
-  (@b, '한우불고기버거', '브리오쉬번에 국내산 한우를 사용한 패티, 신선한 야채, 특제소스로 완성한 프리미엄 햄버거', 'BEEF', 9200, NULL, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2026/10/27/20261027145304632_8.png/dims/resize/x400/optimize'),
+  (@b, '한우불고기버거', '브리오쉬번에 국내산 한우를 사용한 패티, 신선한 야채, 특제소스로 완성한 프리미엄 햄버거', 'BEEF', 9200, 263, 572, 24.0, 12.0, 15.0, 797, 'https://img.lotteeatz.com/upload/product/2026/10/27/20261027145304632_8.png/dims/resize/x400/optimize'),
   (@b, '더블 클래식치즈버거(버터번)', '두 장의 패티가 이루는 조화로운 맛에 든든함까지 추가된 더블 클래식치즈버거', 'BEEF', 7400, 213, 731, 25.0, 25.0, 6.0, 1110, 'https://img.lotteeatz.com/upload/product/2023/03/21/20230321152358223_1.png/dims/resize/x400/optimize'),
   (@b, '더블 치킨버거', '두 장의 패티가 이루는 조화로운 맛에 든든함까지 추가된 더블버거 시리즈', 'CHICKEN', 6000, 205, 478, 24.0, 5.0, 11.0, 950, 'https://img.lotteeatz.com/upload/product/2025/12/03/20251203084906466_7.png/dims/resize/x400/optimize'),
   (@b, '더블 데리버거', '두 장의 패티가 이루는 조화로운 맛에 든든함까지 추가된 더블버거 시리즈', 'BEEF', 5200, 170, 446, 19.0, 7.0, 10.0, 740, 'https://img.lotteeatz.com/upload/product/2023/03/21/20230321151944859_2.png/dims/resize/x400/optimize'),
