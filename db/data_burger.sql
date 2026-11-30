@@ -4,9 +4,9 @@
 -- 다시 실행해도 추천 · 조회수는 유지되고 버거 정보만 갱신된다.
 --
 -- 알아둘 점
---  * 가격은 롯데리아와 KFC(딜리버리 메뉴 기준)만 공식 사이트에 공개돼 있다
---  * 맥도날드 · 버거킹 · 맘스터치 · 노브랜드버거의 가격은 공식 값이 아니라 나무위키 · 기사에서 옮긴 매장 가격이라
---    최신 값과 다를 수 있다 (브랜드별 출처는 아래 주석). 확인하지 못한 53종은 NULL (목록: db/prices_todo.csv)
+--  * 롯데리아 · KFC(딜리버리 메뉴 기준)의 가격은 공식 사이트 값이다
+--  * 맥도날드 · 버거킹 · 맘스터치 · 노브랜드버거 · 프랭크버거의 가격은 나무위키 · 기사 · 매장 메뉴판에서 옮긴
+--    매장 가격이라 매장 · 시기에 따라 다를 수 있다 (브랜드별 출처는 아래 주석)
 --  * image_url 은 각 브랜드 공식 사이트의 제품 사진 주소다. 파일을 내려받지 않고 주소만 저장한다
 --    (맥도날드는 사이트에 세트 사진만 있는 메뉴가 많아 세트 사진이다)
 --  * 맘스터치 · KFC · 노브랜드버거 · 프랭크버거의 영양 정보는 이미지로 된 표를 눈으로 읽어 옮긴 값
@@ -50,13 +50,15 @@ AS new ON DUPLICATE KEY UPDATE
 -- 버거킹 (38종)
 -- 출처: https://www.burgerking.co.kr/menu/main (메뉴 상세의 영양성분 표)
 -- 가격: 나무위키 '버거킹/메뉴'(2026-10-30 수정) · '버거킹/기간 한정 메뉴'(2026-11-15 수정) 의 매장 단품 가격, 2026-11-15 조회
---       2026년 2월 가격 인상 전에 적힌 것으로 보이는 한정 메뉴(맥시멈, 치킨 치즈 마요 등 6종)는 넣지 않았다
+--       한정 메뉴 6종은 2026-11-30 보완: 몬스터 맥시멈 3종은 출시 기사(머니투데이 2026-08-19, 단품 1만1900~1만8500원)와
+--       리뷰의 단품 가격, 불고기 롱치킨버거는 재출시 기사(2026-06-14, 단품 5000원),
+--       더오치 맥시멈2 · 치킨 치즈 마요 버거는 나무위키 '버거킹/기간 한정 메뉴' 의 단품 가격
 SET @b := (SELECT brand_id FROM brand WHERE name = '버거킹');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '몬스터 맥시멈', NULL, 'BEEF', NULL, 376, 1067, 51.0, 19.0, 13.0, 2273, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/d6d143b1-6d4e-42cf-b155-e0746eac89d0.png'),
-  (@b, '몬스터 맥시멈2', NULL, 'BEEF', NULL, 457, 1305, 71.0, 23.0, 13.0, 2313, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/cbcc591c-4fa1-4409-a1b6-3f2088214eb5.png'),
-  (@b, '몬스터 맥시멈3', NULL, 'BEEF', NULL, 559, 1619, 90.0, 35.0, 19.0, 2810, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/f7f790ce-3ad4-485b-9807-9ef26948c192.png'),
-  (@b, '더오치 맥시멈2', NULL, 'BEEF', NULL, 375, 1018, 53.0, 29.0, 9.0, 2045, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/08/07/d426a52d-4137-4406-9e9c-a7d8b252c281.png'),
+  (@b, '몬스터 맥시멈', NULL, 'BEEF', 11900, 376, 1067, 51.0, 19.0, 13.0, 2273, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/d6d143b1-6d4e-42cf-b155-e0746eac89d0.png'),
+  (@b, '몬스터 맥시멈2', NULL, 'BEEF', 15300, 457, 1305, 71.0, 23.0, 13.0, 2313, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/cbcc591c-4fa1-4409-a1b6-3f2088214eb5.png'),
+  (@b, '몬스터 맥시멈3', NULL, 'BEEF', 18500, 559, 1619, 90.0, 35.0, 19.0, 2810, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/08/11/f7f790ce-3ad4-485b-9807-9ef26948c192.png'),
+  (@b, '더오치 맥시멈2', NULL, 'BEEF', 10500, 375, 1018, 53.0, 29.0, 9.0, 2045, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/08/07/d426a52d-4137-4406-9e9c-a7d8b252c281.png'),
   (@b, '오리지널스 엘파소 치폴레', NULL, 'BEEF', 10900, 291, 911, 44.0, 25.0, 9.0, 1338, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/05/20/ea8f8fca-c784-4795-ab83-cad5bb16ad0b.png'),
   (@b, '오리지널스 뉴욕 스테이크', NULL, 'BEEF', 10900, 307, 826, 51.0, 22.0, 10.0, 1762, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/05/16/de79cfd1-e414-4bf7-9e5f-c7a5afcd80c5.png'),
   (@b, '블랙 트러플치즈 버거', NULL, 'BEEF', 10700, 281, 769, 34.0, 18.0, 9.0, 1430, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/10/13/cb8a79e9-8506-4ce9-bcc3-a5c476291591.png'),
@@ -86,10 +88,10 @@ INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, ca
   (@b, '치킨킹BLT', NULL, 'CHICKEN', 7400, 269, 739, 25.0, 11.0, 12.0, 1065, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/01/06/fd99206f-4072-4c2f-955c-12386291073a.png'),
   (@b, '치킨킹', NULL, 'CHICKEN', 6400, 224, 673, 24.0, 10.0, 8.0, 1037, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/01/06/b24d04e3-96d6-4cc1-b07d-fc171a7fc6b8.png'),
   (@b, '통새우슈림프버거', NULL, 'SEAFOOD', 6000, 190, 512, 16.0, 5.0, 8.0, 1077, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/01/06/b14f9d55-6932-4b58-8bfe-2a21ed63f376.png'),
-  (@b, '치킨 치즈 마요 버거', NULL, 'CHICKEN', NULL, 195, 640, 20.0, 10.0, 4.0, 1122, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/07/22/bed42084-4793-41bc-b89f-9cae7bc211d7.png'),
+  (@b, '치킨 치즈 마요 버거', NULL, 'CHICKEN', 4000, 195, 640, 20.0, 10.0, 4.0, 1122, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/07/22/bed42084-4793-41bc-b89f-9cae7bc211d7.png'),
   (@b, '치킨버거', NULL, 'CHICKEN', 3700, 179, 532, 18.0, 7.0, 4.0, 840, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/01/06/eea3248f-3d79-4618-a87d-c9e07b61c432.png'),
   (@b, '롱치킨버거', NULL, 'CHICKEN', 4700, 206, 621, 23.0, 7.0, 7.0, 1235, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/06/01/db0cc305-f7e3-4feb-a5e3-740ded880c2a.png'),
-  (@b, '불고기 롱치킨버거', NULL, 'CHICKEN', NULL, 234, 691, 23.0, 7.0, 7.0, 1434, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/06/01/a1ee1a78-7098-496d-bdf5-bfc1120e6fa4.png'),
+  (@b, '불고기 롱치킨버거', NULL, 'CHICKEN', 5000, 234, 691, 23.0, 7.0, 7.0, 1434, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2026/06/01/a1ee1a78-7098-496d-bdf5-bfc1120e6fa4.png'),
   (@b, '몬스터 주니어', NULL, 'BEEF', 5200, 243, 687, 30.0, 13.0, 7.0, 1293, 'https://mob-prd.burgerking.co.kr/images/menu/web/main/2025/06/11/aa9ef4a9-ec10-4664-9080-d9b07f368867.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, patty_type = new.patty_type, price = new.price, weight_g = new.weight_g,
@@ -137,12 +139,14 @@ AS new ON DUPLICATE KEY UPDATE
 -- 맘스터치 (25종)
 -- 출처: https://www.momstouch.co.kr/menu/new.php?s_sect1=CG0005 (영양성분 표 이미지, 배포일자 2026.10.22)
 -- 가격: 나무위키 '맘스터치/메뉴'(2026-11-14 수정) 의 단품 가격, 2026-11-15 조회. 이름이 정확히 같은 메뉴만 넣었고,
---       다른 출처와 값이 엇갈린 통새우버거와 문서에 없는 신메뉴는 NULL
+--       후덕죽 3종은 지디넷코리아 2026-11-23 기사, 스모키스매쉬버거는 금강일보 출시 할인 기사의 정가(7,800원).
+--       나머지 8종(통새우 · 더블불고기 · 그릴드 · 스매쉬 · 햄치즈휠렛 · 베이컨치폴레싸이)은
+--       다이닝코드 맘스터치 매장 메뉴판의 단품 가격, 2026-11-30 조회
 SET @b := (SELECT brand_id FROM brand WHERE name = '맘스터치');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '후덕죽쿵파오싸이버거', NULL, 'CHICKEN', NULL, 283, 779, 29.0, 7.4, 16.0, 1169, 'https://www.momstouch.co.kr/upload_file/product_info/1792627653-GHKBJ.png'),
-  (@b, '후덕죽XO통모짜새우버거', NULL, 'SEAFOOD', NULL, 276, 716, 23.0, 9.2, 14.0, 1273, 'https://www.momstouch.co.kr/upload_file/product_info/1792627805-IHCLV.png'),
-  (@b, '후덕죽XO쉬림프싸이플렉스버거', NULL, 'CHICKEN', NULL, 303, 763, 33.0, 7.6, 13.0, 1554, 'https://www.momstouch.co.kr/upload_file/product_info/1792627886-THWRJ.png'),
+  (@b, '후덕죽쿵파오싸이버거', NULL, 'CHICKEN', 7600, 283, 779, 29.0, 7.4, 16.0, 1169, 'https://www.momstouch.co.kr/upload_file/product_info/1792627653-GHKBJ.png'),
+  (@b, '후덕죽XO통모짜새우버거', NULL, 'SEAFOOD', 7600, 276, 716, 23.0, 9.2, 14.0, 1273, 'https://www.momstouch.co.kr/upload_file/product_info/1792627805-IHCLV.png'),
+  (@b, '후덕죽XO쉬림프싸이플렉스버거', NULL, 'CHICKEN', 8600, 303, 763, 33.0, 7.6, 13.0, 1554, 'https://www.momstouch.co.kr/upload_file/product_info/1792627886-THWRJ.png'),
   (@b, '아라비아따치즈버거', NULL, 'ETC', 7400, 309, 791, 41.0, 12.0, 10.0, 1622, 'https://www.momstouch.co.kr/upload_file/product_info/1674626662-ITQZP.png'),
   (@b, '딥치즈싸이버거', NULL, 'CHICKEN', 5400, 246, 655, 30.0, 12.1, 10.0, 1196, 'https://www.momstouch.co.kr/upload_file/product_info/1647845468-DPBRA.png'),
   (@b, '화이트갈릭싸이버거', NULL, 'CHICKEN', 5500, 263, 759, 37.0, 13.0, 10.0, 1345, 'https://www.momstouch.co.kr/upload_file/product_info/1647844626-SKNGP.png'),
@@ -156,15 +160,15 @@ INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, ca
   (@b, '화이트갈릭버거', NULL, 'CHICKEN', 5500, 280, 638, 40.0, 9.0, 13.0, 1268, 'https://www.momstouch.co.kr/upload_file/product_info/1616055799-QYDPW.png'),
   (@b, '새우불고기버거', NULL, 'SEAFOOD', 6300, 252, 601, 19.0, 6.3, 20.0, 1054, 'https://www.momstouch.co.kr/upload_file/product_info/1616389716-CPORN.png'),
   (@b, '불고기버거', NULL, 'BEEF', 4200, 164, 403, 14.0, 5.1, 14.0, 615, 'https://www.momstouch.co.kr/upload_file/product_info/1616389576-MRVGX.png'),
-  (@b, '더블불고기버거', NULL, 'BEEF', NULL, 236, 614, 24.0, 9.3, 16.0, 1197, 'https://www.momstouch.co.kr/upload_file/product_info/1616055844-YQCMH.png'),
-  (@b, '통새우버거', NULL, 'SEAFOOD', NULL, 178, 449, 12.0, 12.4, 9.0, 707, 'https://www.momstouch.co.kr/upload_file/product_info/1616055758-NMXVZ.png'),
-  (@b, '그릴드버거', NULL, 'BEEF', NULL, 138, 409, 17.0, 5.7, 9.0, 507, 'https://www.momstouch.co.kr/upload_file/product_info/1788943693-ALLSM.png'),
-  (@b, '그릴드베이컨버거', NULL, 'BEEF', NULL, 198, 486, 19.0, 7.6, 12.0, 679, 'https://www.momstouch.co.kr/upload_file/product_info/1788943774-DBAOJ.png'),
-  (@b, '스모키스매쉬버거', NULL, 'BEEF', NULL, 252, 634, 32.0, 12.1, 11.0, 945, 'https://www.momstouch.co.kr/upload_file/product_info/1788943522-HYTZH.png'),
-  (@b, '더블스매쉬버거', NULL, 'BEEF', NULL, 281, 700, 38.0, 16.0, 5.0, 927, 'https://www.momstouch.co.kr/upload_file/product_info/1788943613-HXFVG.png'),
-  (@b, '스매쉬버거', NULL, 'BEEF', NULL, 208, 477, 22.0, 9.2, 6.0, 658, 'https://www.momstouch.co.kr/upload_file/product_info/1788943438-AGMGE.png'),
-  (@b, '햄치즈휠렛버거', NULL, 'CHICKEN', NULL, 276, 617, 36.0, 9.4, 10.0, 1188, 'https://www.momstouch.co.kr/upload_file/product_info/1791987709-UEMKL.png'),
-  (@b, '베이컨치폴레싸이버거', NULL, 'CHICKEN', NULL, 259, 671, 31.0, 8.3, 14.0, 1281, 'https://www.momstouch.co.kr/upload_file/product_info/1791987633-HJARR.png')
+  (@b, '더블불고기버거', NULL, 'BEEF', 6600, 236, 614, 24.0, 9.3, 16.0, 1197, 'https://www.momstouch.co.kr/upload_file/product_info/1616055844-YQCMH.png'),
+  (@b, '통새우버거', NULL, 'SEAFOOD', 4900, 178, 449, 12.0, 12.4, 9.0, 707, 'https://www.momstouch.co.kr/upload_file/product_info/1616055758-NMXVZ.png'),
+  (@b, '그릴드버거', NULL, 'BEEF', 5000, 138, 409, 17.0, 5.7, 9.0, 507, 'https://www.momstouch.co.kr/upload_file/product_info/1788943693-ALLSM.png'),
+  (@b, '그릴드베이컨버거', NULL, 'BEEF', 6000, 198, 486, 19.0, 7.6, 12.0, 679, 'https://www.momstouch.co.kr/upload_file/product_info/1788943774-DBAOJ.png'),
+  (@b, '스모키스매쉬버거', NULL, 'BEEF', 7800, 252, 634, 32.0, 12.1, 11.0, 945, 'https://www.momstouch.co.kr/upload_file/product_info/1788943522-HYTZH.png'),
+  (@b, '더블스매쉬버거', NULL, 'BEEF', 10700, 281, 700, 38.0, 16.0, 5.0, 927, 'https://www.momstouch.co.kr/upload_file/product_info/1788943613-HXFVG.png'),
+  (@b, '스매쉬버거', NULL, 'BEEF', 6500, 208, 477, 22.0, 9.2, 6.0, 658, 'https://www.momstouch.co.kr/upload_file/product_info/1788943438-AGMGE.png'),
+  (@b, '햄치즈휠렛버거', NULL, 'CHICKEN', 6300, 276, 617, 36.0, 9.4, 10.0, 1188, 'https://www.momstouch.co.kr/upload_file/product_info/1791987709-UEMKL.png'),
+  (@b, '베이컨치폴레싸이버거', NULL, 'CHICKEN', 7700, 259, 671, 31.0, 8.3, 14.0, 1281, 'https://www.momstouch.co.kr/upload_file/product_info/1791987633-HJARR.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, patty_type = new.patty_type, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
@@ -192,31 +196,32 @@ AS new ON DUPLICATE KEY UPDATE
 -- 노브랜드버거 (22종)
 -- 출처: https://shinsegaefood.com/popup/nobrandburger_02.html (영양성분 이미지)
 -- 가격: NBB 훅 · NBB 펀치만 출시 기사(지디넷코리아 2026-10-15, 단품 4,900원)에서 확인.
---       나머지는 2026-08-28 가격 인상 뒤의 값을 찾지 못해 NULL
+--       나머지는 다이닝코드 노브랜드버거 매장 메뉴판(수유역점 · 광명사거리점, 2026-08-28 인상 뒤 가격)의 단품 가격, 2026-11-30 조회.
+--       그릴드 불고기 라이트는 메뉴판에 없어 같은 날(2026-02-26) 나온 '어메이징 불고기' 의 인상 뒤 가격(신세계푸드 보도자료, 2,700원)
 SET @b := (SELECT brand_id FROM brand WHERE name = '노브랜드버거');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '어메이징 더블 업', NULL, 'BEEF', NULL, 282, 725, 32.0, 15.0, 9.0, 1433, 'https://www.shinsegaefood.com/uimages/2025/05/07/NBB_%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95_%EB%8D%94%EB%B8%94_%EC%97%85_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315%281%29.png'),
-  (@b, '시그니처', NULL, 'BEEF', NULL, 213, 531, 21.0, 9.0, 9.0, 1138, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '오리지널', NULL, 'BEEF', NULL, 189, 439, 17.0, 6.0, 8.0, 642, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '미트 마니아', NULL, 'BEEF', NULL, 305, 749, 37.0, 13.0, 9.0, 1796, 'https://www.shinsegaefood.com/uimages/2025/05/08/%EB%AF%B8%ED%8A%B8%EB%A7%88%EB%8B%88%EC%95%84_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '그릴드 불고기', NULL, 'BEEF', NULL, 164, 426, 16.0, 5.0, 12.0, 699, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EA%B7%B8%EB%A6%B4%EB%93%9C%EB%B6%88%EA%B3%A0%EA%B8%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '메가바이트', NULL, 'BEEF', NULL, 216, 657, 19.0, 7.0, 7.0, 989, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EB%A9%94%EA%B0%80%EB%B0%94%EC%9D%B4%ED%8A%B8_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '크런치 치킨', NULL, 'CHICKEN', NULL, 218, 530, 27.0, 6.0, 9.0, 1307, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%BD%94%EC%9A%B8%EC%8A%AC%EB%A1%9C%EC%B9%98%ED%82%A8_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '치폴레 치킨', NULL, 'CHICKEN', NULL, 198, 388, 18.0, 7.0, 9.0, 918, 'https://www.shinsegaefood.com/uimages/2026/01/05/%EC%B9%98%ED%8F%B4%EB%A0%88_%ED%95%AB_%EC%B9%98%ED%82%A8_%ED%95%AB.png'),
-  (@b, '오리지널 새우', NULL, 'SEAFOOD', NULL, 176, 429, 13.0, 5.0, 9.0, 926, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%EC%83%88%EC%9A%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '더블 그릴드 불고기', NULL, 'BEEF', NULL, 231, 577, 28.0, 8.0, 17.0, 990, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EB%8D%94%EB%B8%94%EA%B7%B8%EB%A6%B4%EB%93%9C%EB%B6%88%EA%B3%A0%EA%B8%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '치즈', NULL, 'BEEF', NULL, 140, 423, 14.0, 8.0, 7.0, 816, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%B9%98%EC%A6%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
-  (@b, '통새우 감바스', NULL, 'SEAFOOD', NULL, 187, 439, 16.0, 5.0, 9.0, 1091, 'https://www.shinsegaefood.com/uimages/2025/09/15/06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_NBB_%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95_%EA%B0%90%EB%B0%94%EC%8A%A4_%EC%83%88%EC%9A%B0_%EB%8B%A8%ED%92%88.png'),
-  (@b, '그릴드 불고기 라이트', NULL, 'BEEF', NULL, 150, 372, 15.0, 5.0, 10.0, 423, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EA%B7%B8%EB%A6%B4%EB%93%9C_%EB%B6%88%EA%B3%A0%EA%B8%B0_%EC%A3%BC%EB%8B%88%EC%96%B4_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '모짜 치폴레 베이컨', NULL, 'BEEF', NULL, 270, 703, 27.0, 17.0, 14.0, 1345, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EB%AA%A8%EC%A7%9C%EC%B9%98%ED%8F%B4%EB%A0%88%EB%B2%A0%EC%9D%B4%EC%BB%A8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '에그 치즈 불고기', NULL, 'BEEF', NULL, 217, 527, 21.0, 13.0, 12.0, 1083, 'https://www.shinsegaefood.com/uimages/2026/04/30/%EC%97%90%EA%B7%B8_%EC%B9%98%EC%A6%88_%EB%B6%88%EA%B3%A0%EA%B8%B0_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '스모크 바비큐', NULL, 'BEEF', NULL, 200, 455, 20.0, 6.0, 17.0, 978, 'https://www.shinsegaefood.com/uimages/2026/06/12/%EC%8A%A4%EB%AA%A8%ED%81%AC_%EB%B0%94%EB%B9%84%ED%81%90_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '버크셔K 카츠', NULL, 'ETC', NULL, 212, 462, 17.0, 9.0, 7.0, 940, 'https://www.shinsegaefood.com/uimages/2026/07/29/%EB%B2%84%ED%81%AC%EC%85%94K%EC%B9%B4%EC%B8%A0_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%28%EB%B3%B4%EC%A0%95%EB%B3%B8%29.png'),
-  (@b, '버크셔K 카츠 어니언', NULL, 'ETC', NULL, 240, 524, 16.0, 9.0, 8.0, 1003, 'https://www.shinsegaefood.com/uimages/2026/07/29/%EB%B2%84%ED%81%AC%EC%85%94K%EC%B9%B4%EC%B8%A0_%EC%96%B4%EB%8B%88%EC%96%B8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%28%EB%B3%B4%EC%A0%95%EB%B3%B8%29.png'),
-  (@b, '데일리 치킨', NULL, 'CHICKEN', NULL, 182, 429, 20.0, 4.0, 11.0, 957, 'https://www.shinsegaefood.com/uimages/2026/07/28/%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%B9%98%ED%82%A8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '어메이징 더블 업', NULL, 'BEEF', 6300, 282, 725, 32.0, 15.0, 9.0, 1433, 'https://www.shinsegaefood.com/uimages/2025/05/07/NBB_%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95_%EB%8D%94%EB%B8%94_%EC%97%85_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315%281%29.png'),
+  (@b, '시그니처', NULL, 'BEEF', 5200, 213, 531, 21.0, 9.0, 9.0, 1138, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '오리지널', NULL, 'BEEF', 4400, 189, 439, 17.0, 6.0, 8.0, 642, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '미트 마니아', NULL, 'BEEF', 6900, 305, 749, 37.0, 13.0, 9.0, 1796, 'https://www.shinsegaefood.com/uimages/2025/05/08/%EB%AF%B8%ED%8A%B8%EB%A7%88%EB%8B%88%EC%95%84_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '그릴드 불고기', NULL, 'BEEF', 3300, 164, 426, 16.0, 5.0, 12.0, 699, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EA%B7%B8%EB%A6%B4%EB%93%9C%EB%B6%88%EA%B3%A0%EA%B8%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '메가바이트', NULL, 'BEEF', 5500, 216, 657, 19.0, 7.0, 7.0, 989, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EB%A9%94%EA%B0%80%EB%B0%94%EC%9D%B4%ED%8A%B8_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '크런치 치킨', NULL, 'CHICKEN', 5300, 218, 530, 27.0, 6.0, 9.0, 1307, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%BD%94%EC%9A%B8%EC%8A%AC%EB%A1%9C%EC%B9%98%ED%82%A8_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '치폴레 치킨', NULL, 'CHICKEN', 4400, 198, 388, 18.0, 7.0, 9.0, 918, 'https://www.shinsegaefood.com/uimages/2026/01/05/%EC%B9%98%ED%8F%B4%EB%A0%88_%ED%95%AB_%EC%B9%98%ED%82%A8_%ED%95%AB.png'),
+  (@b, '오리지널 새우', NULL, 'SEAFOOD', 4900, 176, 429, 13.0, 5.0, 9.0, 926, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%EC%83%88%EC%9A%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '더블 그릴드 불고기', NULL, 'BEEF', 4900, 231, 577, 28.0, 8.0, 17.0, 990, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EB%8D%94%EB%B8%94%EA%B7%B8%EB%A6%B4%EB%93%9C%EB%B6%88%EA%B3%A0%EA%B8%B0_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '치즈', NULL, 'BEEF', 2700, 140, 423, 14.0, 8.0, 7.0, 816, 'https://www.shinsegaefood.com/uimages/2025/05/07/%EC%B9%98%EC%A6%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_460x315.png'),
+  (@b, '통새우 감바스', NULL, 'SEAFOOD', 7400, 187, 439, 16.0, 5.0, 9.0, 1091, 'https://www.shinsegaefood.com/uimages/2025/09/15/06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_NBB_%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95_%EA%B0%90%EB%B0%94%EC%8A%A4_%EC%83%88%EC%9A%B0_%EB%8B%A8%ED%92%88.png'),
+  (@b, '그릴드 불고기 라이트', NULL, 'BEEF', 2700, 150, 372, 15.0, 5.0, 10.0, 423, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EA%B7%B8%EB%A6%B4%EB%93%9C_%EB%B6%88%EA%B3%A0%EA%B8%B0_%EC%A3%BC%EB%8B%88%EC%96%B4_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '모짜 치폴레 베이컨', NULL, 'BEEF', 7500, 270, 703, 27.0, 17.0, 14.0, 1345, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EB%AA%A8%EC%A7%9C%EC%B9%98%ED%8F%B4%EB%A0%88%EB%B2%A0%EC%9D%B4%EC%BB%A8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '에그 치즈 불고기', NULL, 'BEEF', 4900, 217, 527, 21.0, 13.0, 12.0, 1083, 'https://www.shinsegaefood.com/uimages/2026/04/30/%EC%97%90%EA%B7%B8_%EC%B9%98%EC%A6%88_%EB%B6%88%EA%B3%A0%EA%B8%B0_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '스모크 바비큐', NULL, 'BEEF', 6500, 200, 455, 20.0, 6.0, 17.0, 978, 'https://www.shinsegaefood.com/uimages/2026/06/12/%EC%8A%A4%EB%AA%A8%ED%81%AC_%EB%B0%94%EB%B9%84%ED%81%90_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '버크셔K 카츠', NULL, 'ETC', 5900, 212, 462, 17.0, 9.0, 7.0, 940, 'https://www.shinsegaefood.com/uimages/2026/07/29/%EB%B2%84%ED%81%AC%EC%85%94K%EC%B9%B4%EC%B8%A0_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%28%EB%B3%B4%EC%A0%95%EB%B3%B8%29.png'),
+  (@b, '버크셔K 카츠 어니언', NULL, 'ETC', 7100, 240, 524, 16.0, 9.0, 8.0, 1003, 'https://www.shinsegaefood.com/uimages/2026/07/29/%EB%B2%84%ED%81%AC%EC%85%94K%EC%B9%B4%EC%B8%A0_%EC%96%B4%EB%8B%88%EC%96%B8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%28%EB%B3%B4%EC%A0%95%EB%B3%B8%29.png'),
+  (@b, '데일리 치킨', NULL, 'CHICKEN', 3900, 182, 429, 20.0, 4.0, 11.0, 957, 'https://www.shinsegaefood.com/uimages/2026/07/28/%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%B9%98%ED%82%A8_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, 'NBB 훅', NULL, 'ETC', 4900, 201, 487, 23.0, 8.0, 9.0, 1202, 'https://www.shinsegaefood.com/uimages/2026/10/15/NBB_%ED%9B%85_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, 'NBB 펀치', NULL, 'ETC', 4900, 205, 509, 26.0, 9.0, 8.0, 1476, 'https://www.shinsegaefood.com/uimages/2026/10/15/NBB_%ED%8E%80%EC%B9%98_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '진짜 비빔밥 버거', NULL, 'ETC', NULL, 260, 674, 20.0, 8.0, 13.0, 1351, 'https://www.shinsegaefood.com/uimages/2026/10/30/%EC%A7%84%EC%A7%9C_%EB%B9%84%EB%B9%94%EB%B0%A5_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png')
+  (@b, '진짜 비빔밥 버거', NULL, 'ETC', 5900, 260, 674, 20.0, 8.0, 13.0, 1351, 'https://www.shinsegaefood.com/uimages/2026/10/30/%EC%A7%84%EC%A7%9C_%EB%B9%84%EB%B9%94%EB%B0%A5_%EB%8B%A8%ED%92%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, patty_type = new.patty_type, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
@@ -224,23 +229,24 @@ AS new ON DUPLICATE KEY UPDATE
 
 -- 프랭크버거 (15종)
 -- 출처: https://frankburger.co.kr/html/menu_1.html , https://frankburger.co.kr/html/ingredient.html (영양성분표 이미지)
+-- 가격: 나무위키 '프랭크버거' 문서의 매장 메뉴판 사진(2026년 7월 신메뉴 포함)의 단품 가격, 2026-11-30 조회
 SET @b := (SELECT brand_id FROM brand WHERE name = '프랭크버거');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '프랭크 버거', '육즙 가득한 수제패티와 신선한 야채가 잘 어우러져 기본에 충실한 미국 동부식 오리지널 버거', 'BEEF', NULL, 157, 438, 17.9, 10.1, 5.3, 604, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img1_v2.jpg'),
-  (@b, '치즈버거', '대표메뉴로서 100% 수제패티와 체다 치즈의 깊은 풍미를 이룬 시그니처 버거', 'BEEF', NULL, 170, 472, 20.2, 12.1, 4.3, 750, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img2_v2.jpg'),
-  (@b, '베이컨 치즈버거', '수제패티에 하와이안 스타일의 구운 파인애플과 베이컨의 조화를 이룬 스페셜 버거', 'BEEF', NULL, 234, 605, 28.4, 15.3, 11.4, 984, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img3_v2.jpg'),
-  (@b, '쉬림프 버거', '탱탱한 새우가 들어간 새우패티를 바삭하게 튀겨 새콤달콤한 특제소스와 조화를 이룬 프리미엄 새우 버거', 'SEAFOOD', NULL, 201, 568, 13.5, 8.5, 8.6, 878, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img5_v2.jpg'),
-  (@b, '비프 앤 쉬림프 버거', '탱탱한 새우가 들어간 새우 패티와 소고기패티의 육향이 절묘하게 조화를 이룬 프리미엄 버거', 'BEEF', NULL, 257, 730, 27.5, 13.5, 9.2, 1144, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img17.jpg'),
-  (@b, 'JG버거', '정통 아메리칸 스타일에 구운 베이컨에 꾸덕한 치즈소스가 듬뿍 들어가 풍만함이 최상인 마지막 종결 버거', 'BEEF', NULL, 222, 726, 36.7, 20.6, 6.6, 1415, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img7_v2.jpg'),
-  (@b, '더블 비프 치즈 버거', '더블패티에 생양파와 피클을 더해 미국식 수제버거의 풍미를 최상으로 느낄 수 있는 버거', 'BEEF', NULL, 249, 713, 28.7, 17.8, 8.6, 1116, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img18.jpg'),
-  (@b, 'K 불고기 버거', '전통 궁중식 너비아니 스타일의 패티에 불고기 양념을 가미한 한국의 대표 불고기 버거', 'BEEF', NULL, 195, 492, 20.0, 10.3, 10.6, 657, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img21.jpg'),
-  (@b, 'K 핫불고기 버거', '매콤한 특제소스로 한국 특유의 매운맛을 살린 화끈한 불고기 버거', 'BEEF', NULL, 189, 511, 20.0, 9.7, 6.4, 688, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img22.jpg'),
-  (@b, '청양마요 쉬림프 버거', '핫 렐리쉬 마요소스와 탱글탱글한 새우 패티가 어우러져 새우의 풍미가 깔끔하게 마무리 되는 버거', 'SEAFOOD', NULL, 220, 578, 14.7, 7.4, 10.6, 958, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img26.jpg'),
-  (@b, '100% 한우 갈릭 버거', '100% 순수 한우 패티에 블랙갈릭소스의 깊고 진한 맛을 더한 한우 버거', 'BEEF', NULL, 246, 554, 25.6, 12.3, 11.8, 1004, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img32.jpg'),
-  (@b, '100% 한우 버거', '100% 순수 한우 패티에 데미글라스 브라운 소스를 더한 리얼 한우 버거', 'BEEF', NULL, 192, 443, 21.8, 8.8, 9.0, 638, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img33.jpg'),
-  (@b, '파닭파닭 치킨버거', '고소한 땅콩과 고추와 대파의 풍미가 살아있는 중화풍 버거', 'CHICKEN', NULL, 218, 649, 28.0, 10.5, 10.8, 1067, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img39.jpg'),
-  (@b, '깐쇼새우 비프버거', '육즙 가득한 비프패티와 바삭한 새우패티를 함께 즐기는 두가지 패티맛의 버거', 'BEEF', NULL, 272, 772, 27.9, 14.3, 12.9, 1252, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img40.jpg'),
-  (@b, '맥앤치즈 비프버거', '진한 체다치즈로 만든 크리미한 맥앤치즈와 육즙 가득한 비프패티의 완벽하게 조화로 만들어진 버거', 'BEEF', NULL, 324, 910, 35.9, 21.6, 5.4, 1759, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img41.jpg')
+  (@b, '프랭크 버거', '육즙 가득한 수제패티와 신선한 야채가 잘 어우러져 기본에 충실한 미국 동부식 오리지널 버거', 'BEEF', 5400, 157, 438, 17.9, 10.1, 5.3, 604, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img1_v2.jpg'),
+  (@b, '치즈버거', '대표메뉴로서 100% 수제패티와 체다 치즈의 깊은 풍미를 이룬 시그니처 버거', 'BEEF', 6400, 170, 472, 20.2, 12.1, 4.3, 750, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img2_v2.jpg'),
+  (@b, '베이컨 치즈버거', '수제패티에 하와이안 스타일의 구운 파인애플과 베이컨의 조화를 이룬 스페셜 버거', 'BEEF', 7800, 234, 605, 28.4, 15.3, 11.4, 984, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img3_v2.jpg'),
+  (@b, '쉬림프 버거', '탱탱한 새우가 들어간 새우패티를 바삭하게 튀겨 새콤달콤한 특제소스와 조화를 이룬 프리미엄 새우 버거', 'SEAFOOD', 5800, 201, 568, 13.5, 8.5, 8.6, 878, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img5_v2.jpg'),
+  (@b, '비프 앤 쉬림프 버거', '탱탱한 새우가 들어간 새우 패티와 소고기패티의 육향이 절묘하게 조화를 이룬 프리미엄 버거', 'BEEF', 8900, 257, 730, 27.5, 13.5, 9.2, 1144, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img17.jpg'),
+  (@b, 'JG버거', '정통 아메리칸 스타일에 구운 베이컨에 꾸덕한 치즈소스가 듬뿍 들어가 풍만함이 최상인 마지막 종결 버거', 'BEEF', 9900, 222, 726, 36.7, 20.6, 6.6, 1415, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img7_v2.jpg'),
+  (@b, '더블 비프 치즈 버거', '더블패티에 생양파와 피클을 더해 미국식 수제버거의 풍미를 최상으로 느낄 수 있는 버거', 'BEEF', 9500, 249, 713, 28.7, 17.8, 8.6, 1116, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img18.jpg'),
+  (@b, 'K 불고기 버거', '전통 궁중식 너비아니 스타일의 패티에 불고기 양념을 가미한 한국의 대표 불고기 버거', 'BEEF', 4900, 195, 492, 20.0, 10.3, 10.6, 657, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img21.jpg'),
+  (@b, 'K 핫불고기 버거', '매콤한 특제소스로 한국 특유의 매운맛을 살린 화끈한 불고기 버거', 'BEEF', 4900, 189, 511, 20.0, 9.7, 6.4, 688, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img22.jpg'),
+  (@b, '청양마요 쉬림프 버거', '핫 렐리쉬 마요소스와 탱글탱글한 새우 패티가 어우러져 새우의 풍미가 깔끔하게 마무리 되는 버거', 'SEAFOOD', 6000, 220, 578, 14.7, 7.4, 10.6, 958, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img26.jpg'),
+  (@b, '100% 한우 갈릭 버거', '100% 순수 한우 패티에 블랙갈릭소스의 깊고 진한 맛을 더한 한우 버거', 'BEEF', 9400, 246, 554, 25.6, 12.3, 11.8, 1004, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img32.jpg'),
+  (@b, '100% 한우 버거', '100% 순수 한우 패티에 데미글라스 브라운 소스를 더한 리얼 한우 버거', 'BEEF', 8900, 192, 443, 21.8, 8.8, 9.0, 638, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img33.jpg'),
+  (@b, '파닭파닭 치킨버거', '고소한 땅콩과 고추와 대파의 풍미가 살아있는 중화풍 버거', 'CHICKEN', 6600, 218, 649, 28.0, 10.5, 10.8, 1067, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img39.jpg'),
+  (@b, '깐쇼새우 비프버거', '육즙 가득한 비프패티와 바삭한 새우패티를 함께 즐기는 두가지 패티맛의 버거', 'BEEF', 8900, 272, 772, 27.9, 14.3, 12.9, 1252, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img40.jpg'),
+  (@b, '맥앤치즈 비프버거', '진한 체다치즈로 만든 크리미한 맥앤치즈와 육즙 가득한 비프패티의 완벽하게 조화로 만들어진 버거', 'BEEF', 9900, 324, 910, 35.9, 21.6, 5.4, 1759, 'https://frankburger.co.kr/img/page/2022_menu/01/menu1_img41.jpg')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, patty_type = new.patty_type, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
