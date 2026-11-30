@@ -56,8 +56,8 @@ AS new ON DUPLICATE KEY UPDATE
 
 -- 버거킹 (19종)
 -- 출처: https://www.burgerking.co.kr/menu/main (사이드, 음료&디저트) 와 메뉴 상세의 영양성분 표
---  * 영양성분 표에 줄이 없는 프렌치프라이(R) · 21치즈스틱은 메뉴 상세의 열량만 넣었다
---  * 리얼 어니언링(R)은 표의 '어니언링'(306kcal)이 메뉴 상세의 열량(238kcal)과 달라 다른 제품으로 보고 상세의 열량만 넣었다
+--  * 프렌치프라이(R) · 21치즈스틱 · 리얼 어니언링(R)은 영양성분 표에 맞는 줄이 없어, 메뉴 상세의 열량과 열량이 같은
+--    칼로리 사이트(인아웃) 기록의 값을 넣었다 (2026-11-30 보완. 리얼 어니언링(R)은 표의 '어니언링' 306kcal 과 다른 제품)
 --  * 딥 트러플 프라이는 표에 값이 다른 줄이 두 개 있어 메뉴 상세의 열량(410kcal)과 같은 줄을 넣었다
 --  * 빅 딥 체다치즈는 디핑 소스라 넣지 않았다
 -- 가격: 나무위키 '버거킹/메뉴'(2026-10-30 수정, 문서에 '2024년 8월 기준' 이라고 적힌 매장 가격) · '버거킹/기간 한정 메뉴'(2026-11-18 수정,
@@ -67,13 +67,13 @@ AS new ON DUPLICATE KEY UPDATE
 --       애플 파이 로얄은 리뷰 · 다이닝코드의 가격(1,800원)
 SET @b := (SELECT brand_id FROM brand WHERE name = '버거킹');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
-  (@b, '프렌치프라이(R)', NULL, 'SIDE', 2300, NULL, 279, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2024/12/05/cf43ee0a-7aea-4b30-9fce-f06927455489.png'),
+  (@b, '프렌치프라이(R)', NULL, 'SIDE', 2300, 102, 279, 4.0, 3.0, 0.2, 335, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2024/12/05/cf43ee0a-7aea-4b30-9fce-f06927455489.png'),
   (@b, '딥 트러플 프라이', NULL, 'SIDE', 3000, 130, 410, 5.0, 7.0, 3.0, 584, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/09/14/a7db2cfa-112b-41b6-98f6-244ebaf9890d.png'),
   (@b, '쉐이킹프라이 매콤치즈', NULL, 'SIDE', 2500, 105, 287, 4.0, 3.1, 0.6, 687, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/abdcfc95-2cf7-42b5-a5e1-cd86053c3b7a.png'),
   (@b, '쉐이킹프라이 구운갈릭', NULL, 'SIDE', 2500, 105, 292, 4.0, 3.1, 0.5, 634, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/f047e2bf-1894-46d4-be18-f56d68cd2b0d.png'),
   (@b, '쉐이킹프라이 스윗어니언', NULL, 'SIDE', 2500, 105, 297, 4.0, 3.0, 1.3, 486, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/02/05/bfa43bf7-93eb-4b77-a197-276258eb970e.png'),
-  (@b, '리얼 어니언링(R)', NULL, 'SIDE', 2700, NULL, 238, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/bf5a4034-89b2-4bbf-82ee-92bd5a79f794.png'),
-  (@b, '21치즈스틱', NULL, 'SIDE', 2500, NULL, 136, NULL, NULL, NULL, NULL, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/a6b54faa-22a8-47a1-a051-644b6eac7373.png'),
+  (@b, '리얼 어니언링(R)', NULL, 'SIDE', 2700, 63, 238, 2.0, 3.6, 3.0, 317, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/bf5a4034-89b2-4bbf-82ee-92bd5a79f794.png'),
+  (@b, '21치즈스틱', NULL, 'SIDE', 2500, 49, 136, 7.0, 2.0, 2.0, 271, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/a6b54faa-22a8-47a1-a051-644b6eac7373.png'),
   (@b, '코코넛슈림프(3조각)+스위트칠리소스', NULL, 'SIDE', 3900, 82, 216, 5.0, 4.0, 11.0, 505, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2025/01/06/fb25786c-80ec-4bcd-a4b1-647d20ea015b.png'),
   (@b, '트러플 머쉬룸 파이 로얄', NULL, 'SIDE', 2700, 65, 183, 3.0, 3.0, 2.0, 235, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/09/14/c50c7088-e7ed-4de6-8229-4a11ce4c0e29.png'),
   (@b, '비프 킹 랩', NULL, 'SIDE', 2900, 157, 357, 15.0, 7.0, 5.0, 741, 'https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/08/06/cc8f2ffd-050a-4851-836c-23cc6c7ebfd1.png'),
@@ -93,29 +93,30 @@ AS new ON DUPLICATE KEY UPDATE
 
 -- 롯데리아 (28종)
 -- 출처: https://www.lotteeatz.com/brand/ria (디저트 · 치킨 · 아이스샷) 와 각 메뉴 상세의 영양소 정보. 가격도 공식 사이트 값
---  * 양념너겟 · 치킨너겟 · 양념감자 · 치킨휠레 · 순살치킨은 열량 범위만 있어 영양 정보가 NULL (순살치킨 중량은 구성 설명의 292g)
+--  * 양념너겟 · 치킨너겟 · 양념감자 · 치킨휠레 · 순살치킨은 메뉴 상세에 열량 범위만 있어, 롯데리아 배달용 영양성분표
+--    (https://www.lotteeatz.com/upload/stg/etc/ria/items.html)의 소스 · 시즈닝 미포함 줄 값을 넣었다 (치킨휠레는 2조각 줄, 2026-11-30 보완)
 --  * 화이어윙은 상세에 '매장 내 고지물 확인' 안내가 있지만 영양소 표도 함께 있어 표 값을 넣었다
 --  * 포테이토(L) · 순살치킨 (L) · 치킨다리 하프팩 · 보냉백 포함 빙수는 같은 메뉴의 다른 구성이라 넣지 않았다
 --  * 순살치킨과 순살치킨N 은 사이트에 따로 올라 있는 메뉴라 둘 다 넣었다
 SET @b := (SELECT brand_id FROM brand WHERE name = '롯데리아');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '포테이토', '바로 튀겨낸 바삭바삭한 후렌치 포테이토', 'SIDE', 2100, 98, 284, 3.0, 2.8, 2.0, 500, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120200342965_4.png/dims/resize/x214/optimize'),
-  (@b, '양념감자', '시즈닝(어니언, 치즈, 칠리) 한가지를 선택해 뿌려먹는 포테이토', 'SIDE', 2700, NULL, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120200429258_0.png/dims/resize/x214/optimize'),
+  (@b, '양념감자', '시즈닝(어니언, 치즈, 칠리) 한가지를 선택해 뿌려먹는 포테이토', 'SIDE', 2700, 117, 360, 4.0, 3.7, 0.0, 510, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120200429258_0.png/dims/resize/x214/optimize'),
   (@b, '치즈스틱', '통모짜렐라치즈에 튀김옷을 입혀 만든 바삭하고 고소한 롯데리아 대표 디저트 메뉴', 'SIDE', 2900, 49, 158, 8.0, 3.7, NULL, 270, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120200451610_3.png/dims/resize/x214/optimize'),
   (@b, '롱치즈스틱', '롯데리아 대표 디저트인 치즈스틱을 더 크고 더 맛있게', 'SIDE', 2500, 49, 158, 8.0, 4.0, 0.0, 230, 'https://img.lotteeatz.com/upload/product/2019/12/20/20191220164604550_2.png/dims/resize/x214/optimize'),
   (@b, '통오징어링', '통오징어로 리얼한 식감과 풍미가 가득한 디저트 (잠발라야 소스 1개 기본 제공)', 'SIDE', 2900, 97, 166, 8.0, 0.5, 8.0, 420, 'https://img.lotteeatz.com/upload/product/2023/02/10/20230210180512639_0.png/dims/resize/x214/optimize'),
   (@b, '디지게 매운 돈까스(디진다맛)', '신대방 온정돈까스 매운맛 10단계인 시그니처 메뉴 디진다돈까스를 핑거 디저트화한 제품으로 극강의 매운맛으로 한 입만 먹어도 강력하고 화끈한 매운맛', 'SIDE', 3500, 112, 280, 15.0, 2.1, 13.0, 520, 'https://img.lotteeatz.com/upload/product/2026/03/11/20260311110817134_1.png/dims/resize/x214/optimize'),
   (@b, '디지게 매운 돈까스(양념맛)', '신대방 온정돈까스 매운맛 2단계인 양념 돈까스를 핑거 디저트화한 제품으로 매콤달콤한 양념 소스로 누구나 맛있게 맵게 즐길 수 있는 매운맛', 'SIDE', 3500, 112, 290, 15.0, 2.0, 15.0, 670, 'https://img.lotteeatz.com/upload/product/2026/03/11/20260311111029815_9.png/dims/resize/x214/optimize'),
   (@b, '코울슬로', '아삭한 양상추와 상큼한 드레싱이 조화로운 간편 샐러드', 'SIDE', 2000, 100, 112, NULL, 1.0, 12.0, 130, 'https://img.lotteeatz.com/upload/product/2025/02/19/20250219202403231_5.png/dims/resize/x214/optimize'),
-  (@b, '치킨너겟', '닭안심살과 닭가슴살로 만든 담백하고 촉촉한 치킨너겟 (8조각)', 'CHICKEN', 3300, NULL, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195357957_4.png/dims/resize/x214/optimize'),
-  (@b, '양념너겟', '담백하고 촉촉한 치킨너겟에 시즈닝을 뿌려 흔들어 먹는 디저트', 'CHICKEN', 3500, NULL, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195418270_3.png/dims/resize/x214/optimize'),
+  (@b, '치킨너겟', '닭안심살과 닭가슴살로 만든 담백하고 촉촉한 치킨너겟 (8조각)', 'CHICKEN', 3300, 114, 270, 19.0, 3.3, NULL, 490, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195357957_4.png/dims/resize/x214/optimize'),
+  (@b, '양념너겟', '담백하고 촉촉한 치킨너겟에 시즈닝을 뿌려 흔들어 먹는 디저트', 'CHICKEN', 3500, 114, 270, 19.0, 3.3, NULL, 490, 'https://img.lotteeatz.com/upload/product/2024/11/20/20241120195418270_3.png/dims/resize/x214/optimize'),
   (@b, '화이어윙', '담백한 맛과 매콤한 맛이 잘 조화된 특별한 타입의 치킨', 'CHICKEN', 3400, 85, 178, 9.0, 2.5, 0.0, 270, 'https://img.lotteeatz.com/upload/product/2023/06/21/20230621175453874_9.png/dims/resize/x214/optimize'),
-  (@b, '치킨휠레', '담백한 안심살의 Chicken fillet와 롯데리아만의 독특한 소스가 어우러진 디저트 메뉴', 'CHICKEN', 3300, NULL, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2020/11/03/20201103152232421_6.png/dims/resize/x214/optimize'),
+  (@b, '치킨휠레', '담백한 안심살의 Chicken fillet와 롯데리아만의 독특한 소스가 어우러진 디저트 메뉴', 'CHICKEN', 3300, 77, 183, 15.0, 1.9, 0.0, 370, 'https://img.lotteeatz.com/upload/product/2020/11/03/20201103152232421_6.png/dims/resize/x214/optimize'),
   (@b, '치킨다리 1조각', '담백함과 매콤한맛의 후라이드 치킨다리 1조각', 'CHICKEN', 3100, 82, 151, 11.0, 1.8, 0.0, 330, 'https://img.lotteeatz.com/upload/product/2024/10/30/20241030191751716_5.png/dims/resize/x214/optimize'),
   (@b, '지파이 하바네로(L)', '통가슴살로 만든 바삭하고 매콤한 빅사이즈 치킨 디저트', 'CHICKEN', 5800, 160, 566, 26.0, 4.2, 1.0, 1370, 'https://img.lotteeatz.com/upload/product/2025/10/31/20251031093246521_6.png/dims/resize/x214/optimize'),
   (@b, '지파이 고소한맛(S)', '바삭한 외피와 부드럽고 촉촉한 가슴살을 즐길 수 있는 대형 사이즈 디저트', 'CHICKEN', 4700, 128, 397, 18.0, 6.0, NULL, 620, 'https://img.lotteeatz.com/upload/product/2019/12/20/20191220165208212_3.png/dims/resize/x214/optimize'),
-  (@b, '후라이드 순살치킨 (R)', '탱글한 닭다리살에 풍부한 컬과 바삭한 튀김 옷의 조화 순살로 편하게 즐기는 치킨 (순살치킨 292g + 소스 1개)', 'CHICKEN', 11300, 292, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2026/04/07/20260407092338875_9.png/dims/resize/x214/optimize'),
-  (@b, '후라이드순살치킨N (R)', '탱글한 닭다리살에 풍부한 컬과 바삭한 튀김 옷의 조화 순살로 편하게 즐기는 치킨 (순살치킨 292g + 소스 1개)', 'CHICKEN', 11300, 292, NULL, NULL, NULL, NULL, NULL, 'https://img.lotteeatz.com/upload/product/2026/06/04/20260604092514301_9.png/dims/resize/x214/optimize'),
+  (@b, '후라이드 순살치킨 (R)', '탱글한 닭다리살에 풍부한 컬과 바삭한 튀김 옷의 조화 순살로 편하게 즐기는 치킨 (순살치킨 292g + 소스 1개)', 'CHICKEN', 11300, 292, 862, 49.0, 10.0, 1.0, 1520, 'https://img.lotteeatz.com/upload/product/2026/04/07/20260407092338875_9.png/dims/resize/x214/optimize'),
+  (@b, '후라이드순살치킨N (R)', '탱글한 닭다리살에 풍부한 컬과 바삭한 튀김 옷의 조화 순살로 편하게 즐기는 치킨 (순살치킨 292g + 소스 1개)', 'CHICKEN', 11300, 292, 906, 48.0, 11.0, 1.0, 1550, 'https://img.lotteeatz.com/upload/product/2026/06/04/20260604092514301_9.png/dims/resize/x214/optimize'),
   (@b, '팥빙수', '달달한 팥잼과 상큼한 후르츠칵테일, 연유와 아이스크림까지 풍성한 롯데리아 스타일 팥빙수', 'DESSERT', 6100, 511, 601, 10.0, 3.0, 99.0, 140, 'https://img.lotteeatz.com/upload/product/2026/05/14/20260514094819974_9.png/dims/resize/x214/optimize'),
   (@b, '말차빙수', '달콤쌉싸름한 말차와 팥, 연유와 아이스크림으로 건강하고 부드럽게 즐기는 롯데리아 스타일 말차빙수', 'DESSERT', 6100, 440, 634, 9.0, 3.0, 82.0, 220, 'https://img.lotteeatz.com/upload/product/2026/05/14/20260514094847883_1.png/dims/resize/x214/optimize'),
   (@b, '토네이도 말차쿠키', '달콤쌉싸름한 말차와 바삭한 초코쿠키가 조화로운 아이스크림 디저트', 'DESSERT', 3500, 190, 341, 5.0, 7.0, 40.0, 160, 'https://img.lotteeatz.com/upload/product/2026/05/14/20260514094959144_2.png/dims/resize/x214/optimize'),
@@ -189,7 +190,8 @@ AS new ON DUPLICATE KEY UPDATE
 -- 출처: https://www.kfckorea.com/delivery/snack , https://www.kfckorea.com/delivery/chicken (가격은 딜리버리 메뉴 기준)
 --       영양 정보표 이미지 https://www.kfckorea.com/nas/kfcimg/info/info_nutrition.png (Ver. 20261110)
 --  * 너겟 4조각 · 텐더 2조각은 표에 1조각 값(치킨너겟 21g, 텐더 34g)만 있어 조각 수를 곱했다 (식을 그대로 적어 둠)
---  * 치킨 1조각 4종은 표에 100g(가식부) 당 값만 있고 조각마다 무게가 달라 영양 정보가 NULL
+--  * 치킨 1조각 4종은 표에 100g(가식부) 당 값만 있고 조각마다 무게가 달라, 100g 당 값을 그대로 넣고 중량을 100 으로 적었다
+--    (영양 정보표 Ver. 20261124, 2026-11-30 보완)
 --  * 통다리는 1+1 행사 · 시즈닝 묶음으로만 팔아서, 둠프라이 · 둠너겟은 프렌치프라이(L) · 너겟 10조각의 다른 구성이라,
 --    빅그레이비는 소스라서 넣지 않았다
 SET @b := (SELECT brand_id FROM brand WHERE name = 'KFC');
@@ -202,10 +204,10 @@ INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calor
   (@b, '너겟 4조각', NULL, 'CHICKEN', 3200, 21 * 4, 44 * 4, 3 * 4, 0.9 * 4, 0 * 4, 196 * 4, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_2343126_20260803103957402.png'),
   (@b, '텐더 2조각', NULL, 'CHICKEN', 3700, 34 * 2, 72 * 2, 7 * 2, 0.9 * 2, 0 * 2, 279 * 2, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_2177637_20260803103733376.png'),
   (@b, '핫윙 2조각', NULL, 'CHICKEN', 3300, 59, 182, 10.0, 3.9, 0.0, 445, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_2177640_20260803112335052.png'),
-  (@b, '오리지널 치킨 1조각', NULL, 'CHICKEN', 3800, NULL, NULL, NULL, NULL, NULL, NULL, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172199_20261029112036645.png'),
-  (@b, '핫크리스피 치킨 1조각', NULL, 'CHICKEN', 3700, NULL, NULL, NULL, NULL, NULL, NULL, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172198_20261029111725575.png'),
-  (@b, '갓양념 치킨 1조각', NULL, 'CHICKEN', 3900, NULL, NULL, NULL, NULL, NULL, NULL, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172201_20261029112841997.png'),
-  (@b, '갓쏘이 치킨 1조각', NULL, 'CHICKEN', 3900, NULL, NULL, NULL, NULL, NULL, NULL, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172204_20261029142510293.png'),
+  (@b, '오리지널 치킨 1조각', NULL, 'CHICKEN', 3800, 100, 271, 20.0, 4.2, 0.0, 544, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172199_20261029112036645.png'),
+  (@b, '핫크리스피 치킨 1조각', NULL, 'CHICKEN', 3700, 100, 264, 22.0, 4.3, 0.0, 455, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172198_20261029111725575.png'),
+  (@b, '갓양념 치킨 1조각', NULL, 'CHICKEN', 3900, 100, 261, 15.0, 3.5, 6.0, 504, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172201_20261029112841997.png'),
+  (@b, '갓쏘이 치킨 1조각', NULL, 'CHICKEN', 3900, 100, 247, 17.0, 4.3, 5.0, 568, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1172204_20261029142510293.png'),
   (@b, '에그타르트', NULL, 'DESSERT', 3100, 61, 219, 3.0, 8.8, 10.0, 95, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1346022_20260803105307683.png'),
   (@b, '둠에그타르트', NULL, 'DESSERT', 3100, 56, 195, 3.0, 7.2, 10.0, 96, 'https://kfcapi.inicis.com/kfcs_api_img/KFCS/goods/DL_1346138_20261109180908839.png')
 AS new ON DUPLICATE KEY UPDATE
