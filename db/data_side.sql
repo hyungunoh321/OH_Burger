@@ -15,7 +15,7 @@
 --  * '1g 미만' 으로만 표시된 값은 정확한 수를 알 수 없어 NULL
 --  * image_url 은 각 브랜드 공식 사이트의 제품 사진 주소다. 파일을 내려받지 않고 주소만 저장한다
 --  * 롯데리아 · KFC(딜리버리 메뉴 기준)의 가격은 공식 사이트 값이다. 나머지 브랜드는 나무위키 · 기사 · 매장 메뉴판에서 옮긴
---    매장 가격이라 매장 · 시기에 따라 다를 수 있다 (브랜드별 출처는 아래 주석). 가격을 찾지 못한 노브랜드버거 해쉬브라운만 NULL
+--    매장 가격이라 매장 · 시기에 따라 다를 수 있다 (브랜드별 출처는 아래 주석). 146종 모두 가격이 있다
 --  * 치킨 · 너겟처럼 표에 100g 당 값이나 1조각 값만 있는 메뉴는 곱해서 계산했다. 계산식은 값 자리에 그대로 적어 두었다
 
 USE oh_burger;
@@ -26,7 +26,8 @@ USE oh_burger;
 --  * 메뉴 목록의 열량이 영양 표와 조금 다른 메뉴(상하이 치킨 스낵랩 303 / 300, 치킨텐더 197 / 190)는 영양 표 값을 넣었다
 --  * 홍천 우리쌀 칩은 영양 표가 비어 있어 메뉴 목록의 열량(117kcal)만 넣었다
 -- 가격: 나무위키 '맥도날드/메뉴' 의 사이드 · 디저트 가격(2026-03-05 기준, 매장 가격), 2026-11-21 조회.
---       맥너겟 4조각 · 치킨 모짜렐라 스낵랩 · 홍천 우리쌀 칩은 문서에 '해피 스낵' 가격만 있어 그 값을 넣었다
+--       맥너겟 4조각 · 치킨 모짜렐라 스낵랩은 문서에 '해피 스낵' 가격만 있어 그 값을 넣었다.
+--       홍천 우리쌀 칩은 2026-11-30 직접 조사한 가격(2,500원)
 SET @b := (SELECT brand_id FROM brand WHERE name = '맥도날드');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '후렌치 후라이 미디엄', NULL, 'SIDE', 2500, 114, 324, 5.0, 1.0, 0.0, 282, 'https://www.mcdonalds.co.kr/upload/2025/08/%ED%9B%84%EB%A0%8C%EC%B9%98_%ED%9B%84%EB%9D%BC%EC%9D%B4_Medium.png'),
@@ -35,7 +36,7 @@ INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calor
   (@b, '코울슬로', NULL, 'SIDE', 1900, 100, 179, 1.0, 1.0, 18.0, 307, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1680761626050.png'),
   (@b, '상하이 치킨 스낵랩', NULL, 'SIDE', 3500, 112, 300, 11.0, 3.9, 3.0, 823, 'https://www.mcdonalds.co.kr/uploadFolder/product/prov_201902080435011620.png'),
   (@b, '치킨 모짜렐라 스낵랩', NULL, 'SIDE', 3000, 131, 347, 14.0, 4.9, 7.0, 923, 'https://www.mcdonalds.co.kr/upload/2026/09/Corp_PC_VIEW_772x530_%EC%B9%98%ED%82%A8%EB%AA%A8%EC%A7%9C%EB%A0%90%EB%9D%BC%EC%8A%A4%EB%82%B5%EB%9E%A9.png'),
-  (@b, '홍천 우리쌀 칩', NULL, 'SIDE', 3000, NULL, 117, NULL, NULL, NULL, NULL, 'https://www.mcdonalds.co.kr/upload/2026/07/Corp_PC_VIEW_772x530_%ED%99%8D%EC%B2%9C%EC%9A%B0%EB%A6%AC%EC%8C%80%EC%B9%A9_New%EB%A1%9C%EA%B3%A0_%EC%88%98%EC%A0%95.png'),
+  (@b, '홍천 우리쌀 칩', NULL, 'SIDE', 2500, NULL, 117, NULL, NULL, NULL, NULL, 'https://www.mcdonalds.co.kr/upload/2026/07/Corp_PC_VIEW_772x530_%ED%99%8D%EC%B2%9C%EC%9A%B0%EB%A6%AC%EC%8C%80%EC%B9%A9_New%EB%A1%9C%EA%B3%A0_%EC%88%98%EC%A0%95.png'),
   (@b, '맥너겟 4조각', NULL, 'CHICKEN', 2000, 64, 163, 10.0, 1.1, 0.0, 369, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1612402131024.png'),
   (@b, '맥스파이시 치킨텐더 2조각', NULL, 'CHICKEN', 2700, 79, 190, 14.0, 1.2, 0.0, 763, 'https://www.mcdonalds.co.kr/upload/product/pcfile/1612402252126.png'),
   (@b, '맥윙 2조각', NULL, 'CHICKEN', 3700, 84, 228, 14.0, 3.0, 0.0, 602, 'https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view_772x530_%EB%A7%A5%EC%9C%99-2pc.png'),
@@ -220,14 +221,14 @@ AS new ON DUPLICATE KEY UPDATE
 --       영양성분 이미지 https://shinsegaefood.com/images/pop/nobrandburger_foodinfo.png?v=261120 (2026.11.20 판)
 --  * 감자튀김 · 허브순살치킨런은 M, 크리스피 너겟은 3조각, 크런치 윙은 2조각 줄을 넣었다 (사이트 사진은 다른 구성일 수 있음)
 -- 가격: 다이닝코드 노브랜드버거 매장 메뉴판(수유역점 · 광명사거리점, 2026-11-30 조회)의 단품 가격.
---       해쉬브라운은 메뉴판 · 기사 어디에도 단품 가격이 없어 NULL
+--       해쉬브라운은 메뉴판에 없어 2026-11-30 직접 조사한 가격(3,000원)
 SET @b := (SELECT brand_id FROM brand WHERE name = '노브랜드버거');
 INSERT INTO side_menu (brand_id, name, description, kind, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '감자튀김 M', NULL, 'SIDE', 2000, 90, 224, 3.0, 2.0, 1.0, 574, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EA%B0%90%EC%9E%90%ED%8A%80%EA%B9%80M,L_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80(1).png'),
   (@b, '슈가버터 프라이', NULL, 'SIDE', 3100, 145, 405, 5.0, 5.0, 20.0, 952, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%8A%88%EA%B0%80%EB%B2%84%ED%84%B0_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '쉐킷 프라이', NULL, 'SIDE', 2400, 95, 244, 3.0, 2.0, 2.0, 855, 'https://www.shinsegaefood.com/uimages/2026/02/26/%EC%89%90%ED%82%B7_%ED%94%84%EB%9D%BC%EC%9D%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '메이플 고구마', NULL, 'SIDE', 2400, 86, 287, 3.0, 3.0, 8.0, 359, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EB%A9%94%EC%9D%B4%ED%94%8C_%EA%B3%A0%EA%B5%AC%EB%A7%88_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
-  (@b, '해쉬브라운', NULL, 'SIDE', NULL, 45, 158, 1.0, 1.0, 0.0, 230, 'https://www.shinsegaefood.com/uimages/2026/11/20/%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%95%B4%EC%89%AC%EB%B8%8C%EB%9D%BC%EC%9A%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
+  (@b, '해쉬브라운', NULL, 'SIDE', 3000, 45, 158, 1.0, 1.0, 0.0, 230, 'https://www.shinsegaefood.com/uimages/2026/11/20/%EC%82%AC%EC%9D%B4%EB%93%9C_%ED%95%B4%EC%89%AC%EB%B8%8C%EB%9D%BC%EC%9A%B4_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '어니언 링', NULL, 'SIDE', 2900, 72, 218, 2.0, 2.0, 3.0, 325, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%96%B4%EB%8B%88%EC%96%B8%EB%A7%81_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '치즈스틱', NULL, 'SIDE', 2600, 45, 152, 4.0, 3.0, 1.0, 216, 'https://www.shinsegaefood.com/uimages/2026/06/30/%EC%B9%98%EC%A6%88%EC%8A%A4%ED%8B%B1_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
   (@b, '인절미 치즈볼', NULL, 'SIDE', 3100, 102, 370, 10.0, 5.0, 8.0, 385, 'https://www.shinsegaefood.com/uimages/2025/05/07/(%EC%82%AC%EC%9D%B4%EC%A6%88)NBB_%EC%82%AC%EC%9D%B4%EB%93%9C_%EC%9D%B8%EC%A0%88%EB%AF%B8_%EC%B9%98%EC%A6%88%EB%B3%BC_06.%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80.png'),
