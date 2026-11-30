@@ -141,8 +141,9 @@ AS new ON DUPLICATE KEY UPDATE
 -- 출처: https://www.momstouch.co.kr/menu/new.php?s_sect1=CG0005 (영양성분 표 이미지, 배포일자 2026.10.22)
 -- 가격: 나무위키 '맘스터치/메뉴'(2026-11-14 수정) 의 단품 가격, 2026-11-15 조회. 이름이 정확히 같은 메뉴만 넣었고,
 --       후덕죽 3종은 지디넷코리아 2026-11-23 기사, 스모키스매쉬버거는 금강일보 출시 할인 기사의 정가(7,800원).
---       나머지 8종(통새우 · 더블불고기 · 그릴드 · 스매쉬 · 햄치즈휠렛 · 베이컨치폴레싸이)은
---       다이닝코드 맘스터치 매장 메뉴판의 단품 가격, 2026-11-30 조회
+--       나머지 8종(통새우 · 더블불고기 · 그릴드 · 스매쉬 · 햄치즈휠렛 · 베이컨치폴레싸이)은 다이닝코드 맘스터치 메뉴판
+--       (2026-11-30 조회)의 값에서 800원을 뺀 매장 가격. 다이닝코드 값은 배달 앱 가격으로, 기사 · 매장 가격보다 800원 높다
+--       (후덕죽 3종 · 스모키스매쉬가 모두 800원 차이, 11번가 상품권 가격 그릴드 4,200 · 스매쉬 5,700 · 더블스매쉬 9,900원과 일치)
 SET @b := (SELECT brand_id FROM brand WHERE name = '맘스터치');
 INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, calories_kcal, protein_g, sat_fat_g, sugar_g, sodium_mg, image_url) VALUES
   (@b, '후덕죽쿵파오싸이버거', NULL, 'CHICKEN', 7600, 283, 779, 29.0, 7.4, 16.0, 1169, 'https://www.momstouch.co.kr/upload_file/product_info/1792627653-GHKBJ.png'),
@@ -161,15 +162,15 @@ INSERT INTO burger (brand_id, name, description, patty_type, price, weight_g, ca
   (@b, '화이트갈릭버거', NULL, 'CHICKEN', 5500, 280, 638, 40.0, 9.0, 13.0, 1268, 'https://www.momstouch.co.kr/upload_file/product_info/1616055799-QYDPW.png'),
   (@b, '새우불고기버거', NULL, 'SEAFOOD', 6300, 252, 601, 19.0, 6.3, 20.0, 1054, 'https://www.momstouch.co.kr/upload_file/product_info/1616389716-CPORN.png'),
   (@b, '불고기버거', NULL, 'BEEF', 4200, 164, 403, 14.0, 5.1, 14.0, 615, 'https://www.momstouch.co.kr/upload_file/product_info/1616389576-MRVGX.png'),
-  (@b, '더블불고기버거', NULL, 'BEEF', 6600, 236, 614, 24.0, 9.3, 16.0, 1197, 'https://www.momstouch.co.kr/upload_file/product_info/1616055844-YQCMH.png'),
-  (@b, '통새우버거', NULL, 'SEAFOOD', 4900, 178, 449, 12.0, 12.4, 9.0, 707, 'https://www.momstouch.co.kr/upload_file/product_info/1616055758-NMXVZ.png'),
-  (@b, '그릴드버거', NULL, 'BEEF', 5000, 138, 409, 17.0, 5.7, 9.0, 507, 'https://www.momstouch.co.kr/upload_file/product_info/1788943693-ALLSM.png'),
-  (@b, '그릴드베이컨버거', NULL, 'BEEF', 6000, 198, 486, 19.0, 7.6, 12.0, 679, 'https://www.momstouch.co.kr/upload_file/product_info/1788943774-DBAOJ.png'),
+  (@b, '더블불고기버거', NULL, 'BEEF', 5800, 236, 614, 24.0, 9.3, 16.0, 1197, 'https://www.momstouch.co.kr/upload_file/product_info/1616055844-YQCMH.png'),
+  (@b, '통새우버거', NULL, 'SEAFOOD', 4100, 178, 449, 12.0, 12.4, 9.0, 707, 'https://www.momstouch.co.kr/upload_file/product_info/1616055758-NMXVZ.png'),
+  (@b, '그릴드버거', NULL, 'BEEF', 4200, 138, 409, 17.0, 5.7, 9.0, 507, 'https://www.momstouch.co.kr/upload_file/product_info/1788943693-ALLSM.png'),
+  (@b, '그릴드베이컨버거', NULL, 'BEEF', 5200, 198, 486, 19.0, 7.6, 12.0, 679, 'https://www.momstouch.co.kr/upload_file/product_info/1788943774-DBAOJ.png'),
   (@b, '스모키스매쉬버거', NULL, 'BEEF', 7800, 252, 634, 32.0, 12.1, 11.0, 945, 'https://www.momstouch.co.kr/upload_file/product_info/1788943522-HYTZH.png'),
-  (@b, '더블스매쉬버거', NULL, 'BEEF', 10700, 281, 700, 38.0, 16.0, 5.0, 927, 'https://www.momstouch.co.kr/upload_file/product_info/1788943613-HXFVG.png'),
-  (@b, '스매쉬버거', NULL, 'BEEF', 6500, 208, 477, 22.0, 9.2, 6.0, 658, 'https://www.momstouch.co.kr/upload_file/product_info/1788943438-AGMGE.png'),
-  (@b, '햄치즈휠렛버거', NULL, 'CHICKEN', 6300, 276, 617, 36.0, 9.4, 10.0, 1188, 'https://www.momstouch.co.kr/upload_file/product_info/1791987709-UEMKL.png'),
-  (@b, '베이컨치폴레싸이버거', NULL, 'CHICKEN', 7700, 259, 671, 31.0, 8.3, 14.0, 1281, 'https://www.momstouch.co.kr/upload_file/product_info/1791987633-HJARR.png')
+  (@b, '더블스매쉬버거', NULL, 'BEEF', 9900, 281, 700, 38.0, 16.0, 5.0, 927, 'https://www.momstouch.co.kr/upload_file/product_info/1788943613-HXFVG.png'),
+  (@b, '스매쉬버거', NULL, 'BEEF', 5700, 208, 477, 22.0, 9.2, 6.0, 658, 'https://www.momstouch.co.kr/upload_file/product_info/1788943438-AGMGE.png'),
+  (@b, '햄치즈휠렛버거', NULL, 'CHICKEN', 5500, 276, 617, 36.0, 9.4, 10.0, 1188, 'https://www.momstouch.co.kr/upload_file/product_info/1791987709-UEMKL.png'),
+  (@b, '베이컨치폴레싸이버거', NULL, 'CHICKEN', 6900, 259, 671, 31.0, 8.3, 14.0, 1281, 'https://www.momstouch.co.kr/upload_file/product_info/1791987633-HJARR.png')
 AS new ON DUPLICATE KEY UPDATE
   description = new.description, patty_type = new.patty_type, price = new.price, weight_g = new.weight_g,
   calories_kcal = new.calories_kcal, protein_g = new.protein_g, sat_fat_g = new.sat_fat_g,
