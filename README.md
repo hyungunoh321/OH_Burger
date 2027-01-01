@@ -52,24 +52,18 @@ OH Burger 는 이 정보를 DB 하나에 모으고, 기준을 고르면 브랜�
 ## 구조
 
 ```mermaid
-flowchart LR
-    browser["브라우저"]
-    subgraph tomcat["Tomcat 9"]
-        filter["필터 5개<br/>인코딩, CSRF 검사,<br/>로그인 정보 갱신,<br/>로그인 검사, 관리자 검사"]
-        servlet["서블릿<br/>ohburger.web"]
-        dao["DAO<br/>ohburger.dao"]
-        jsp["JSP<br/>WEB-INF/views"]
-    end
-    db[("MySQL 8.4")]
-
-    browser -->|요청| filter --> servlet
-    servlet --> dao --> db
-    servlet -->|forward| jsp
+%%{init: {"flowchart": {"rankSpacing": 28, "nodeSpacing": 40}}}%%
+flowchart TB
+    browser["브라우저"] -->|요청| filter["필터 5개"]
+    filter --> servlet["서블릿"]
+    servlet --> dao["DAO"]
+    servlet --> jsp["JSP"]
+    dao --> db[("MySQL")]
     jsp -->|HTML| browser
-    servlet -->|"JSON (추천, 룰렛)"| browser
 ```
 
 서블릿이 요청을 받고, DAO 가 SQL 을 실행하고, JSP 는 화면만 그린다.
+추천과 룰렛 후보는 JSP 를 거치지 않고 서블릿이 JSON 으로 바로 답한다.
 JSP 는 `WEB-INF` 안에 두어 주소로 바로 열 수 없게 했다.
 
 | 기술 | 쓴 곳 |
